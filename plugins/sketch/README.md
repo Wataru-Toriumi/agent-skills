@@ -1,6 +1,6 @@
 # sketch
 
-文章・図・操作デモ・スライド・字幕付き動画・HTMLの説明ページで伝える、Claude Code / Codex 用プラグイン。
+文章・図・試作品・操作デモ・スライド・字幕付き動画・HTMLの説明ページで伝える、Claude Code / Codex 用プラグイン。
 
 変更履歴は [GitHub Releases](https://github.com/Wataru-Toriumi/agent-skills/releases?q=sketch) を参照する。
 
@@ -8,6 +8,7 @@
 | --- | --- |
 | [polish-writing](skills/polish-writing/SKILL.md) | 日本語の意味と根拠を保ち、読みやすく簡潔に作成・推敲する |
 | [draw-mermaid](skills/draw-mermaid/SKILL.md) | Mermaid の図種を選び、作図・描画確認する |
+| [create-prototype](skills/create-prototype/SKILL.md) | 実装前に API の応答や UI の操作を試し、同じ入力で仕様案を比較する |
 | [create-demo](skills/create-demo/SKILL.md) | 実装した変更を実演し、操作手順・結果・参加者への問いをまとめる |
 | [create-slides](skills/create-slides/SKILL.md) | Marp・Google スライドで資料を作成・編集する。動画入り PPTX の作成にも対応する |
 | [caption-video](skills/caption-video/SKILL.md) | ナレーションや無音の操作デモに字幕を付け、字幕付き MP4 と編集用 SRT を作る |
@@ -44,6 +45,7 @@ flowchart TD
     purpose{"作りたい成果物"}
     purpose -->|文章| writing("文章の作成・推敲<br/>polish-writing")
     purpose -->|図| diagram("作図・描画確認<br/>draw-mermaid")
+    purpose -->|試作品| prototype("仕様の試作・比較<br/>create-prototype")
     purpose -->|操作デモ| demo("シナリオ作成・実演<br/>create-demo")
     demo -. 録画に字幕を付ける場合 .-> captions
     purpose -->|動画字幕| captions("字幕の作成・同期確認<br/>caption-video")
@@ -79,6 +81,34 @@ codex plugin add sketch@toripeeeeee-plugins
 ```
 
 Claude Code では `/sketch:<スキル名>`、Codex ではスキル一覧やスキル名から利用する。
+
+## 想定仕様の試作
+
+「create-prototype で、見積もりの冊数が範囲外のとき、API が何を返すか試したい」
+
+### API の応答を見る
+
+1. プラグイン直下で `python3 skills/create-prototype/examples/quote_api.py` を実行し、ブラウザーで `http://127.0.0.1:8000/` を開く。
+2. 2冊と7冊を順に送信し、リクエストと応答を見比べる。2冊なら HTTP 200 と合計600円、7冊なら HTTP 422 とエラー内容が表示される。[見積もり API の例](skills/create-prototype/examples/quote_api.py)
+
+端末から同じ入力を試すには、次のコマンドを使う。
+
+```sh
+curl -i 'http://127.0.0.1:8000/quote?quantity=2'
+curl -i 'http://127.0.0.1:8000/quote?quantity=7'
+```
+
+### UI でエラーからの復帰を試す
+
+[見積もり画面](skills/create-prototype/examples/quote_ui.html)をブラウザーで開き、7冊で「見積もる」を押す。エラー表示を見て2冊に直し、再び「見積もる」を押すと合計600円になる。この画面は端末内で計算するため、単独で試せる。
+
+### CLI で仕様案を比べる
+
+CSV に不備があるとき、全件を保留するか、正常行だけ受け付けるかを比べる。[CSV 取り込みの例](skills/create-prototype/examples/import_policy.py)は保存処理を模擬する。プラグイン直下で次のコマンドを実行すると、`all` では全件保留になる。引数を `valid` に変えると「青ペン」だけが受付対象になる。
+
+```sh
+printf 'name\n青ペン\n""\n' | python3 skills/create-prototype/examples/import_policy.py all
+```
 
 ## 操作デモ
 
@@ -187,7 +217,7 @@ HTMLだけをダウンロードしてブラウザーで開けるようにし、�
 
 | 呼び出し元 | 利用例 | 保持する情報 |
 | --- | --- | --- |
-| ink | PRD・設計書・ADR の推敲、要求や設計の図解 | 受け入れ条件、判断の理由、未決事項 |
+| ink | PRD・設計書・ADR の推敲、要求や設計の図解、未決の仕様案の試作 | 受け入れ条件、判断の理由、未決事項 |
 | forge | PR 本文・レビュー結果・返信案の整理 | 対象の差分、指摘の根拠、検証と反映の状況 |
 | probe | テスト方針・ケースの整理、反例の図解 | 前提・期待結果、探索範囲、未実行・未完了 |
 | pulse | 障害報告・改善案の推敲、経緯の図解 | 時刻、観測事実と仮説、復旧と原因解消の区別 |
