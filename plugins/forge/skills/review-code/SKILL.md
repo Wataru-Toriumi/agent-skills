@@ -21,7 +21,9 @@ description: 作業ツリー、コミット、Pull Request の差分をレビュ
 
 PR の変更種別は、タイトルやラベルを参考に、要求と差分から判断する。変更が混在する場合は、該当する観点をすべて確認する。表に当てはまらない変更は、その目的と影響を示す。
 
-実装・テスト・CI には[コードのレビュー観点](references/code-review-perspectives.md)、README・設計書・手順書などには[文書のレビュー観点](references/documentation-review-perspectives.md)を使う。両方が変わる場合は、実装と説明も照合する。
+- 実装や CI 設定の変更には[コードのレビュー観点](references/code-review-perspectives.md)を使う。
+- テストの変更を読むときや、既存テストが実装の変更を検証できるか確かめるときは、[テストコードのレビュー観点](references/test-review-perspectives.md)を使う。
+- README・設計書・手順書などには[文書のレビュー観点](references/documentation-review-perspectives.md)を使う。実装と文書がともに変わる場合は、実装と説明も照合する。
 
 | 変更種別 | 確認すること |
 | --- | --- |
