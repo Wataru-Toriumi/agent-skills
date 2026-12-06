@@ -1,5 +1,5 @@
-import { DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
-import Link from 'next/link';
+import { DocsPage, DocsTitle } from 'fumadocs-ui/page';
+import { DocumentBody } from '../../components/document-body';
 import { notFound } from 'next/navigation';
 import { plugins } from '../../lib/catalog';
 
@@ -22,20 +22,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function PluginPage({ params }: Props) {
-  const { name, description, entries } = await getPlugin(params);
+  const { readme } = await getPlugin(params);
   return (
-    <DocsPage full>
-      <DocsTitle>{name}</DocsTitle>
-      <DocsDescription>{description}</DocsDescription>
-      <div className="skill-list">
-        {entries.map(({ url, skill, title, description }) => (
-          <Link key={url} href={url}>
-            <strong>{skill}</strong>
-            <span>{title}</span>
-            <p>{description}</p>
-          </Link>
-        ))}
-      </div>
+    <DocsPage toc={readme.toc}>
+      <DocsTitle>{readme.title}</DocsTitle>
+      <DocumentBody file={readme.file} body={readme.body} />
     </DocsPage>
   );
 }

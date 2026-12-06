@@ -55,8 +55,10 @@ export const plugins = catalog.plugins.map(({ name, source }) => {
     .sort()
     .map((skill) => loadSkill(name, path.join(skillDir, skill), skill));
 
-  routes.set(path.join(dir, 'README.md'), url);
-  return { name, description, entries, url };
+  const file = path.join(dir, 'README.md');
+  const readme = { ...parseMarkdown(read(file), name), file };
+  routes.set(file, url);
+  return { name, description, entries, url, readme };
 });
 
 export const resolveLink = (from: string, href: string | undefined) => {
