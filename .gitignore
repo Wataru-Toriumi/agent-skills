@@ -7,3 +7,5 @@ node_modules/
 .claude/settings.local.json
 mise.local.toml
 mise.*.local.toml
+site/.next/
+site/out/

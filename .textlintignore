@@ -1,2 +1,5 @@
 node_modules/
 .rumdl_cache/
+site/node_modules/
+site/.next/
+site/out/
