@@ -4,7 +4,7 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { DocsPage, DocsBody, DocsTitle, DocsDescription } from 'fumadocs-ui/page';
-import { pages, plugins, resolveLink, repository } from '../../lib/content';
+import { pages, plugins, resolveLink, repository } from '../../lib/catalog';
 
 export const dynamicParams = false;
 export function generateStaticParams() {

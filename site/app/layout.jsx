@@ -1,9 +1,17 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { repository, tree } from '../lib/content';
+import { plugins, repository } from '../lib/catalog';
 import './style.css';
 
 export const metadata = { title: { default: 'Agent Skills', template: '%s | Agent Skills' } };
+const tree = {
+  name: 'Agent Skills',
+  children: plugins.map(({ name, url, entries }) => ({
+    type: 'folder', name, index: { type: 'page', name, url },
+    children: entries.map(({ skill, url }) => ({ type: 'page', name: skill, url })),
+  })),
+};
+
 const translations = {
   'Search(search trigger)': '検索', 'Search(search dialog)': 'スキルを検索',
   'No results found(search dialog)': '該当するページはありません',
