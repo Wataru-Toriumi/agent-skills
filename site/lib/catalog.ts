@@ -13,6 +13,13 @@ type DocumentPage = ReturnType<typeof parseMarkdown> & {
   url: string;
 };
 
+const guideFile = 'site/content/getting-started.md';
+export const gettingStarted = {
+  ...parseMarkdown(read(guideFile), 'はじめに'),
+  file: guideFile,
+  url: '/getting-started/',
+};
+
 const catalog: Catalog = JSON.parse(read('.claude-plugin/marketplace.json'));
 export const pages = new Map<string, DocumentPage>();
 const routes = new Map<string, string>();

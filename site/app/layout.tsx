@@ -1,18 +1,21 @@
-import type { Root } from 'fumadocs-core/page-tree';
+import type { Folder, Root } from 'fumadocs-core/page-tree';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { plugins, repository } from '../lib/catalog';
+import { gettingStarted, plugins, repository } from '../lib/catalog';
 import './style.css';
 
 export const metadata: Metadata = { title: { default: 'Agent Skills', template: '%s | Agent Skills' } };
 const tree: Root = {
   name: 'Agent Skills',
-  children: plugins.map(({ name, url, entries }) => ({
-    type: 'folder', name, index: { type: 'page', name, url },
-    children: entries.map(({ skill, url }) => ({ type: 'page', name: skill, url })),
-  })),
+  children: [
+    { type: 'page', name: gettingStarted.title, url: gettingStarted.url },
+    ...plugins.map<Folder>(({ name, url, entries }) => ({
+      type: 'folder', name, index: { type: 'page', name, url },
+      children: entries.map(({ skill, url }) => ({ type: 'page', name: skill, url })),
+    })),
+  ],
 };
 
 const translations = {

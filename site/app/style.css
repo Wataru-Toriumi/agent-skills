@@ -12,4 +12,4 @@ body { font-family: Inter, system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; 
 .skill-list { display: grid; gap: .75rem; }
 .skill-id { font-family: ui-monospace, monospace; }
 .source-link { margin-top: 2rem; text-decoration: underline; }
-.install-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; font-size: .9rem; text-decoration: underline; }
+.start-link { margin-bottom: 1.5rem; text-decoration: underline; }
