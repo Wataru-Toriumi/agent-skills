@@ -12,3 +12,6 @@ body { font-family: Inter, system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; 
 .skill-id { font-family: ui-monospace, monospace; }
 .source-link { margin-top: 2rem; text-decoration: underline; }
 .start-link { margin-bottom: 1.5rem; text-decoration: underline; }
+
+.diagram-scroll { overflow-x: auto; background: white; border-radius: .5rem; }
+.diagram-scroll img { display: block; max-width: none; margin: 0 auto; }
