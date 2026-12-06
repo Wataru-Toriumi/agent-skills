@@ -62,7 +62,7 @@ arrow 化では初期化前の呼び出しを避け、`asserts` 関数は変数�
 
 ## スキルと補助資料
 
-公開用のスキルガイドは `site/` の Fumadocs アプリで生成する。カタログに登録された各プラグインの `SKILL.md` と、その配下の `references/`・`examples/` の Markdown が対象になる。
+公開用のスキルガイドは `site/` の Fumadocs アプリで生成する。カタログに登録された各プラグインの `README.md`、各スキルの `SKILL.md` と、その配下の `references/`・`examples/` の Markdown が対象になる。
 ローカルでは `mise exec -- pnpm --dir site install --frozen-lockfile` の後、`mise exec -- pnpm --dir site dev` でプレビューできる。
 `main` で対象ファイルが変わると、[公開ワークフロー](../.github/workflows/docs-pages.yml)が静的サイトをビルドして GitHub Pages に配置する。
 

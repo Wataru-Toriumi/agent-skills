@@ -4,12 +4,14 @@
 
 body { font-family: Inter, system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; }
 .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
-.plugin-card, .skill-list a { display: grid; align-content: start; gap: .65rem; padding: 1.25rem; border: 1px solid var(--color-fd-border); border-radius: .8rem; }
-.plugin-card:hover, .skill-list a:hover { background: var(--color-fd-accent); }
+.plugin-card { display: grid; align-content: start; gap: .65rem; padding: 1.25rem; border: 1px solid var(--color-fd-border); border-radius: .8rem; }
+.plugin-card:hover { background: var(--color-fd-accent); }
 .card-heading { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.35rem; font-weight: 650; }
 .card-heading small, .skill-id, .source-link { font-size: .85rem; color: var(--color-fd-muted-foreground); }
-.plugin-card > span:last-child, .skill-list p { font-size: .92rem; line-height: 1.8; color: var(--color-fd-muted-foreground); }
-.skill-list { display: grid; gap: .75rem; }
+.plugin-card > span:last-child { font-size: .92rem; line-height: 1.8; color: var(--color-fd-muted-foreground); }
 .skill-id { font-family: ui-monospace, monospace; }
 .source-link { margin-top: 2rem; text-decoration: underline; }
 .start-link { margin-bottom: 1.5rem; text-decoration: underline; }
+
+.diagram-scroll { overflow-x: auto; background: white; border-radius: .5rem; }
+.diagram-scroll img { display: block; max-width: none; margin: 0 auto; }
