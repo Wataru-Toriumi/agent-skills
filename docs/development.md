@@ -62,6 +62,10 @@ arrow 化では初期化前の呼び出しを避け、`asserts` 関数は変数�
 
 ## スキルと補助資料
 
+公開用のスキルガイドは `site/` の Fumadocs アプリで生成する。カタログに登録された各プラグインの `SKILL.md` と、その配下の `references/`・`examples/` の Markdown が対象になる。
+ローカルでは `mise exec -- pnpm --dir site install --frozen-lockfile` の後、`mise exec -- pnpm --dir site dev` でプレビューできる。
+`main` で対象ファイルが変わると、[公開ワークフロー](../.github/workflows/docs-pages.yml)が静的サイトをビルドして GitHub Pages に配置する。
+
 補助コードはプラグイン内の `scripts/`、スキルの資料は `skills/<skill-name>/references/` などに置く。
 プラグイン単位でコピーされるため、外部への相対参照やシンボリックリンクに依存させない。
 全体の配置とマニフェストの仕様は [リポジトリの構成](repository-structure.md) を参照する。

@@ -1,0 +1,60 @@
+name: Skill documentation
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/**'
+      - 'site/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/docs-pages.yml'
+      - 'mise.toml'
+      - 'package.json'
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'site/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/docs-pages.yml'
+      - 'mise.toml'
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - run: mise exec -- pnpm --dir site install --frozen-lockfile
+      - run: mise exec -- pnpm --dir site build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /agent-skills
+          NEXT_TELEMETRY_DISABLED: '1'
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site/out
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
