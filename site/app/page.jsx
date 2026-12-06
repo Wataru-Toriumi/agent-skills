@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { DocsPage, DocsTitle, DocsDescription } from 'fumadocs-ui/page';
-import { plugins, repository } from '../lib/content';
+import { plugins, repository } from '../lib/catalog';
 
 export default function Home() {
   return <DocsPage full footer={{ enabled: false }} breadcrumb={{ enabled: false }}>

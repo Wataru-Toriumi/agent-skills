@@ -1,5 +1,5 @@
 import { createSearchAPI } from 'fumadocs-core/search/server';
-import { pages } from '../../lib/content';
+import { pages } from '../../lib/catalog';
 
 export const dynamic = 'force-static';
 export const { staticGET: GET } = createSearchAPI('simple', {
