@@ -1,10 +1,12 @@
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Markdown from 'react-markdown';
+import Markdown, { type Components } from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import { pages, repository, resolveLink } from '../../../lib/catalog';
+
+type Props = PageProps<'/[plugin]/[...segments]'>;
 
 export const dynamicParams = false;
 
@@ -15,19 +17,19 @@ export function generateStaticParams() {
   });
 }
 
-const getPage = async (params) => {
+const getPage = async (params: Props['params']) => {
   const { plugin, segments } = await params;
   return pages.get(`/${plugin}/${segments.join('/')}/`) ?? notFound();
 };
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params }: Props) {
   const { title, description } = await getPage(params);
   return { title, description };
 }
 
-export default async function DocumentPage({ params }) {
+export default async function DocumentPage({ params }: Props) {
   const page = await getPage(params);
-  const components = {
+  const components: Components = {
     a: ({ href, children }) => {
       const url = resolveLink(page.file, href);
       return url?.startsWith('/') ? <Link href={url}>{children}</Link> : <a href={url}>{children}</a>;

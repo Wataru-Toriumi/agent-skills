@@ -1,15 +1,23 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { parseMarkdown } from './markdown.js';
+import { parseMarkdown } from './markdown';
 
 export const repository = 'https://github.com/Wataru-Toriumi/agent-skills';
 const root = path.resolve(process.cwd(), '..');
-const read = (file) => readFileSync(path.join(root, file), 'utf8');
-const catalog = JSON.parse(read('.claude-plugin/marketplace.json'));
-export const pages = new Map();
-const routes = new Map();
+const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+type Catalog = { plugins: { name: string; source: string }[] };
+type DocumentPage = ReturnType<typeof parseMarkdown> & {
+  plugin: string;
+  skill: string;
+  file: string;
+  url: string;
+};
 
-const loadPage = (file, url, plugin, skill) => {
+const catalog: Catalog = JSON.parse(read('.claude-plugin/marketplace.json'));
+export const pages = new Map<string, DocumentPage>();
+const routes = new Map<string, string>();
+
+const loadPage = (file: string, url: string, plugin: string, skill: string) => {
   const content = parseMarkdown(read(file), path.basename(file, '.md'));
   const page = { plugin, skill, url, file, ...content };
   pages.set(url, page);
@@ -17,10 +25,10 @@ const loadPage = (file, url, plugin, skill) => {
   return page;
 };
 
-const loadSkill = (plugin, folder, skill) => {
+const loadSkill = (plugin: string, folder: string, skill: string) => {
   const url = `/${plugin}/${skill}/`;
   const page = loadPage(path.join(folder, 'SKILL.md'), url, plugin, skill);
-  const files = readdirSync(path.join(root, folder), { recursive: true }).sort();
+  const files = readdirSync(path.join(root, folder), { encoding: 'utf8', recursive: true }).sort();
   for (const file of files) {
     if (/^(examples|references)\/.+\.md$/.test(file)) {
       loadPage(path.join(folder, file), url + file.slice(0, -3) + '/', plugin, skill);
@@ -32,7 +40,7 @@ const loadSkill = (plugin, folder, skill) => {
 export const plugins = catalog.plugins.map(({ name, source }) => {
   const dir = path.normalize(source);
   const url = `/${name}/`;
-  const { description } = JSON.parse(read(path.join(dir, 'plugin.json')));
+  const { description }: { description: string } = JSON.parse(read(path.join(dir, 'plugin.json')));
   const skillDir = path.join(dir, 'skills');
   const entries = readdirSync(path.join(root, skillDir), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -44,9 +52,10 @@ export const plugins = catalog.plugins.map(({ name, source }) => {
   return { name, description, entries, url };
 });
 
-export const resolveLink = (from, href) => {
+export const resolveLink = (from: string, href: string | undefined) => {
   if (!href || /^(?:#|\/|[a-z][a-z0-9+.-]*:)/i.test(href)) return href;
-  const [, target, suffix] = /^([^?#]*)(.*)$/.exec(href);
+  const [target] = href.split(/[?#]/, 1);
+  const suffix = href.slice(target.length);
   const file = path.join(path.dirname(from), decodeURIComponent(target));
   return (routes.get(file) ?? repository + '/blob/main/' + file) + suffix;
 };
