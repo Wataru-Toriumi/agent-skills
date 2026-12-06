@@ -18,7 +18,7 @@ DevOps のワークフローを補助する、Claude Code・Codex 向けのス�
 
 各プラグインの役割と未対応の範囲は [DevOps サイクルとの対応](docs/devops-coverage.md) を参照する。
 
-ink・forge・probe・pulse の文書や報告は、必要に応じて [sketch](plugins/sketch/README.md#他のプラグインから利用する) で推敲・図解できる。
+ink は成果物を毎回推敲する。ink・forge・probe・pulse の文章の推敲や図解には [sketch](plugins/sketch/README.md#他のプラグインから利用する) を利用できる。
 Marp・Google スライドの発表資料や HTML の説明ページも、依頼に合わせて作成する。sketch の導入は任意。
 
 pulse の運用実績から設計の前提を見直すときは、ink で設計をレビューする。改善策は ink で要求・作業項目にし、forge で実装・検証へ進められる。
