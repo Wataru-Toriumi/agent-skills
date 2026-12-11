@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { type ReactNode, useEffect, useId, useState } from 'react';
 import type { renderMermaid } from '../lib/render-mermaid';
 
-export function MermaidDiagram({ source }: { source: string }) {
+export function MermaidDiagram({ source, children }: { source: string; children: ReactNode }) {
   const id = useId();
   const [diagram, setDiagram] = useState<Awaited<ReturnType<typeof renderMermaid>>>();
   const [failed, setFailed] = useState(false);
@@ -25,7 +25,7 @@ export function MermaidDiagram({ source }: { source: string }) {
       {diagram && <div className="diagram-scroll"><img {...diagram} /></div>}
       <details open={failed || undefined}>
         <summary>{failed ? '図を描画できませんでした。Mermaid のソースを表示' : 'Mermaid のソース'}</summary>
-        <pre><code>{source}</code></pre>
+        {children}
       </details>
     </figure>
   );
