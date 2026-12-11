@@ -15,3 +15,8 @@ body { font-family: Inter, system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; 
 
 .diagram-scroll { overflow-x: auto; background: white; border-radius: .5rem; }
 .diagram-scroll img { display: block; max-width: none; margin: 0 auto; }
+
+.guide-code-block { margin-block: 1rem; min-width: 0; }
+.guide-code-block figcaption { font-family: ui-monospace, monospace; font-size: .8rem; }
+.guide-code-block pre { line-height: 1.65; tab-size: 4; }
+.guide-code-prose pre { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -19,6 +19,8 @@ const tree: Root = {
 };
 
 const translations = {
+  'Copy Text(code block)(aria-label)': 'コードをコピー',
+  'Copied Text(code block)(aria-label)': 'コピーしました',
   'Search(search trigger)': '検索', 'Search(search dialog)': 'スキルを検索',
   'No results found(search dialog)': '該当するページはありません',
   'On this page(table of contents)': 'このページの目次',
