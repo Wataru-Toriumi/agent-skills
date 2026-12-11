@@ -15,6 +15,7 @@ DevOps のワークフローを補助する、Claude Code・Codex 向けのス�
 | [sketch](plugins/sketch/README.md) | 文章・図・スライド・試作品・操作デモ・字幕付き動画・HTMLの説明ページを作る | `polish-writing`、`draw-mermaid`、`create-prototype`、`create-demo`、`create-slides`、`caption-video`、`explain-visually` |
 | [probe](plugins/probe/README.md) | テスト設計・形式手法による検証を支援する | `plan-tests`、`design-tests`、`review-test-cases`、`verify-formally` |
 | [pulse](plugins/pulse/README.md) | 監視・障害対応・振り返りを通じて運用を改善する | `plan-monitoring`、`respond-to-incident`、`write-postmortem`、`improve-operations`、`optimize-log-volume` |
+| [learn](plugins/learn/README.md) | スキルの利用記録から改善案を作り、評価ケースと次の実案件で効果を確かめる | `improve-skill` |
 
 各プラグインの役割と未対応の範囲は [DevOps サイクルとの対応](docs/devops-coverage.md) を参照する。
 
