@@ -23,6 +23,10 @@
     {
       "name": "pulse",
       "source": "./plugins/pulse"
+    },
+    {
+      "name": "learn",
+      "source": "./plugins/learn"
     }
   ]
 }
