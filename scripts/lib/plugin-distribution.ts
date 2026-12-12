@@ -127,7 +127,12 @@ export const checkPluginDistribution = (root: string): { plugins: string[] } => 
   }
   for (const name of result.plugins) {
     if (!registered.has(name)) throw new Error(`Plugin missing from marketplace: ${name}`);
-    checkContents(pluginDirectory(root, name));
+    const directory = pluginDirectory(root, name);
+    checkContents(directory);
+    const readme = join(directory, 'README.md');
+    if (!fs.existsSync(readme) || !readTextFile(readme).content.trim()) {
+      throw new Error(`Missing or empty plugin README: ${readme}`);
+    }
   }
   checkContents(templateDirectory(root));
   return result;

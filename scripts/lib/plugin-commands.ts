@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { join } from 'node:path';
 import { applyFileEdits, formatJson } from './files.ts';
 import {
   assertPluginName,
@@ -56,6 +57,11 @@ export const createPlugin = (
     };
     applyFileEdits([
       ...planManifestEdits(plugin, { name, description }),
+      {
+        path: join(directory, 'README.md'),
+        before: null,
+        after: `# ${name}\n\n${description.trim()}\n`,
+      },
       { path: file.path, before: file.content, after: formatJson(updatedCatalog) },
     ]);
   } catch (error) {
