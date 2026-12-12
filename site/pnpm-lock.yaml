@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  mermaid@12.4.1: 3aebcaba1b9baa96f0620c3fac951ac71a17c9da36cfa354c72d3b1c0bffd3b5
+
 importers:
 
   .:
@@ -186,7 +189,7 @@ importers:
         version: 4.0.0
       mermaid:
         specifier: 12.4.1
-        version: 12.4.1
+        version: 12.4.1(patch_hash=3aebcaba1b9baa96f0620c3fac951ac71a17c9da36cfa354c72d3b1c0bffd3b5)
       next:
         specifier: 16.5.0
         version: 16.5.0(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3974,7 +3977,7 @@ snapshots:
     dependencies:
       '@types/mdast': 4.0.4
 
-  mermaid@12.4.1:
+  mermaid@12.4.1(patch_hash=3aebcaba1b9baa96f0620c3fac951ac71a17c9da36cfa354c72d3b1c0bffd3b5):
     dependencies:
       '@braintree/sanitize-url': 7.1.2
       '@iconify/utils': 3.1.8

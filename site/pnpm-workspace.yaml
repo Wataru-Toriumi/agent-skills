@@ -1,0 +1,4 @@
+patchedDependencies:
+  # block 図のデバッグログで React の循環参照を JSON 化すると描画が止まる。
+  # Mermaid 更新時はパッチなしで block と cycle の両方が表示されるか確認する。
+  mermaid@12.4.1: patches/mermaid@12.4.1.patch
