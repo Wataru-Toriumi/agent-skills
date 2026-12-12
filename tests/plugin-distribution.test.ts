@@ -35,6 +35,21 @@ const editJson = <T>(path: string, update: (data: T) => void) => {
 const skill = 'plugins/sample/skills/plugin-check/SKILL.md';
 const catalog = '.claude-plugin/marketplace.json';
 
+test('reserves getting-started only at the plugin level', (t) => {
+  const root = fixture(t);
+  const directory = join(root, 'plugins/sample');
+  const content = fs.readFileSync(join(root, skill), 'utf8');
+  fs.renameSync(join(directory, 'skills/plugin-check'), join(directory, 'skills/getting-started'));
+  fs.writeFileSync(
+    join(directory, 'skills/getting-started/SKILL.md'),
+    content.replace('name: plugin-check', 'name: getting-started'),
+  );
+  assert.deepEqual(checkPluginDistribution(root), { plugins: ['sample'] });
+
+  fs.renameSync(directory, join(root, 'plugins/getting-started'));
+  assert.throws(() => checkPluginDistribution(root), /getting-started.*reserved/);
+});
+
 test('accepts generated plugins and Markdown syntax without treating example code as links', (t) => {
   const root = fixture(t);
   assert.equal(

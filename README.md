@@ -40,6 +40,7 @@ mise run check
 ```
 
 次のコマンドで `plugins/my-tools/` を作成し、名前と説明から README を生成してカタログへ登録する。
+`getting-started` はスキルガイドの「はじめに」で使うため、プラグイン名には指定できない。
 mise をシェルに有効化していない場合は、`pnpm` を `mise exec -- pnpm` に置き換える。
 
 ```sh
