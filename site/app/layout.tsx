@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import { GuideSearch } from '../components/guide-search';
 import { gettingStarted, plugins, repository } from '../lib/catalog';
 import './style.css';
 
@@ -18,6 +19,12 @@ const tree: Root = {
   ],
 };
 
+const searchOptions = {
+  api: (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/search.json',
+  skills: plugins.flatMap(({ entries }) =>
+    entries.map(({ plugin, skill, title, url }) => ({ plugin, skill, title, url }))),
+};
+
 const translations = {
   'Copy Text(code block)(aria-label)': 'コードをコピー',
   'Copied Text(code block)(aria-label)': 'コピーしました',
@@ -29,9 +36,7 @@ const translations = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="ja" suppressHydrationWarning><body>
-    <RootProvider i18n={{ translations }} search={{ options: {
-      type: 'static', api: (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/search.json',
-    } }}>
+    <RootProvider i18n={{ translations }} search={{ SearchDialog: GuideSearch, options: searchOptions }}>
       <DocsLayout tree={tree} githubUrl={repository} nav={{ title: 'Agent Skills', url: '/' }} tabs={false}>
         {children}
       </DocsLayout>
