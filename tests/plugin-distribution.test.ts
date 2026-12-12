@@ -37,7 +37,10 @@ const catalog = '.claude-plugin/marketplace.json';
 
 test('accepts generated plugins and Markdown syntax without treating example code as links', (t) => {
   const root = fixture(t);
-  fs.writeFileSync(join(root, 'plugins/sample/README.md'), '# Guide\n');
+  assert.equal(
+    fs.readFileSync(join(root, 'plugins/sample/README.md'), 'utf8'),
+    '# sample\n\nExample plugin\n',
+  );
   fs.appendFileSync(
     join(root, skill),
     '\n[Guide][guide]\n\n[guide]: ../../README.md\n\n```md\n[Example](missing.md)\n```\n\n`[Example](missing.md)`\n',
@@ -46,6 +49,16 @@ test('accepts generated plugins and Markdown syntax without treating example cod
 });
 
 for (const [label, mutate, error] of [
+  [
+    'missing plugin README',
+    (root: string) => fs.unlinkSync(join(root, 'plugins/sample/README.md')),
+    /README\.md/,
+  ],
+  [
+    'empty plugin README',
+    (root: string) => fs.writeFileSync(join(root, 'plugins/sample/README.md'), ' \n'),
+    /README\.md/,
+  ],
   [
     'missing source',
     (root: string) =>

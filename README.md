@@ -39,7 +39,7 @@ mise run setup
 mise run check
 ```
 
-次のコマンドで `plugins/my-tools/` を作成し、カタログへ登録する。
+次のコマンドで `plugins/my-tools/` を作成し、名前と説明から README を生成してカタログへ登録する。
 mise をシェルに有効化していない場合は、`pnpm` を `mise exec -- pnpm` に置き換える。
 
 ```sh
