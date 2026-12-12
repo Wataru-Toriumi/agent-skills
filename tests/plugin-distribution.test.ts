@@ -35,9 +35,27 @@ const editJson = <T>(path: string, update: (data: T) => void) => {
 const skill = 'plugins/sample/skills/plugin-check/SKILL.md';
 const catalog = '.claude-plugin/marketplace.json';
 
+test('reserves getting-started only at the plugin level', (t) => {
+  const root = fixture(t);
+  const directory = join(root, 'plugins/sample');
+  const content = fs.readFileSync(join(root, skill), 'utf8');
+  fs.renameSync(join(directory, 'skills/plugin-check'), join(directory, 'skills/getting-started'));
+  fs.writeFileSync(
+    join(directory, 'skills/getting-started/SKILL.md'),
+    content.replace('name: plugin-check', 'name: getting-started'),
+  );
+  assert.deepEqual(checkPluginDistribution(root), { plugins: ['sample'] });
+
+  fs.renameSync(directory, join(root, 'plugins/getting-started'));
+  assert.throws(() => checkPluginDistribution(root), /getting-started.*reserved/);
+});
+
 test('accepts generated plugins and Markdown syntax without treating example code as links', (t) => {
   const root = fixture(t);
-  fs.writeFileSync(join(root, 'plugins/sample/README.md'), '# Guide\n');
+  assert.equal(
+    fs.readFileSync(join(root, 'plugins/sample/README.md'), 'utf8'),
+    '# sample\n\nExample plugin\n',
+  );
   fs.appendFileSync(
     join(root, skill),
     '\n[Guide][guide]\n\n[guide]: ../../README.md\n\n```md\n[Example](missing.md)\n```\n\n`[Example](missing.md)`\n',
@@ -46,6 +64,16 @@ test('accepts generated plugins and Markdown syntax without treating example cod
 });
 
 for (const [label, mutate, error] of [
+  [
+    'missing plugin README',
+    (root: string) => fs.unlinkSync(join(root, 'plugins/sample/README.md')),
+    /README\.md/,
+  ],
+  [
+    'empty plugin README',
+    (root: string) => fs.writeFileSync(join(root, 'plugins/sample/README.md'), ' \n'),
+    /README\.md/,
+  ],
   [
     'missing source',
     (root: string) =>

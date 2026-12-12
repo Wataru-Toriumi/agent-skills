@@ -92,6 +92,9 @@ export const readPluginDirectory = (directory: string, expectedName?: string): P
 
 export const pluginDirectory = (root: string, name: string): string => {
   assertPluginName(name);
+  if (name === 'getting-started') {
+    throw new Error('Plugin name "getting-started" is reserved for the guide introduction.');
+  }
   const directory = join(root, 'plugins');
   assertDirectory(directory);
   return join(directory, name);

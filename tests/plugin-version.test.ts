@@ -228,6 +228,10 @@ test('creation rejects invalid input, malformed catalog and template before regi
   const root = fixture(t);
   const catalogPath = join(root, '.claude-plugin/marketplace.json');
   const original = fs.readFileSync(catalogPath, 'utf8');
+  assert.throws(
+    () => createPlugin(root, { name: 'getting-started', description: 'Guide' }),
+    /getting-started.*reserved/,
+  );
   for (const args of [
     ['../escape', '--description', 'bad'],
     ['sample\n', '--description', 'bad'],
