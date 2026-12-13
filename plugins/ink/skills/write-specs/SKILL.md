@@ -41,4 +41,11 @@ description: 利用者や外部システムから見た振る舞いを EARS で�
 3. 書式と保存先はユーザーの指定、既存文書、リポジトリの慣例に合わせる。新規作成時の既定は `docs/specs/<feature>.md`。会話で草案だけを求められた場合はファイルを作らない。
 4. 仕様書の場所、主な変更と影響、未決事項を伝える。
 
-後続作業も依頼されたら、対象の版、仕様の該当箇所や ID、期待結果、未決事項を渡す。テスト設計には [probe への引き継ぎ](../write-design-doc/references/verification-handoff.md)、試作には `sketch:create-prototype`、実装には `forge:implement-work-item` を利用できる。
+後続作業も依頼されたら、対象の版、仕様の該当箇所や ID、期待結果、未決事項を引き継ぐ。
+
+| 依頼内容 | 利用できるスキル・手順 |
+| --- | --- |
+| 仕様レビュー | [review-specs](../review-specs/SKILL.md) |
+| テスト設計 | [probe への引き継ぎ](../write-design-doc/references/verification-handoff.md) |
+| 試作 | `sketch:create-prototype` |
+| 実装 | `forge:implement-work-item` |

@@ -10,7 +10,7 @@ DevOps のワークフローを補助する、Claude Code・Codex 向けのス�
 
 | プラグイン | 用途 | スキル |
 | --- | --- | --- |
-| [ink](plugins/ink/README.md) | 要求整理・文書作成と要求・設計レビューを支援する | `clarify-requirements`、`review-requirements`、`write-prd`、`write-specs`、`write-work-item`、`write-design-doc`、`write-adr`、`review-design` |
+| [ink](plugins/ink/README.md) | 要求整理・文書作成と要求・仕様・設計のレビューを支援する | `clarify-requirements`、`review-requirements`、`write-prd`、`write-specs`、`review-specs`、`write-work-item`、`write-design-doc`、`write-adr`、`review-design` |
 | [forge](plugins/forge/README.md) | 要求の実装・検証からコミット・PR・レビューまでを支援する | `implement-work-item`、`refactor-code`、`tidy-code`、`commit-changes`、`create-pr`、`review-code`、`address-pr-comments` |
 | [sketch](plugins/sketch/README.md) | 文章・図・スライド・試作品・操作デモ・字幕付き動画・HTMLの説明ページを作る | `polish-writing`、`draw-mermaid`、`create-prototype`、`create-demo`、`create-slides`、`caption-video`、`explain-visually` |
 | [probe](plugins/probe/README.md) | テスト設計・形式手法による検証を支援する | `plan-tests`、`design-tests`、`review-test-cases`、`verify-formally` |
