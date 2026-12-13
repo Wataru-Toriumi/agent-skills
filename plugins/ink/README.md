@@ -11,6 +11,7 @@
 | [clarify-requirements](skills/clarify-requirements/SKILL.md) | 要望の背景は何か、何が分かれば要求を決められるか | 会話 |
 | [review-requirements](skills/review-requirements/SKILL.md) | 整理した要求に抜け・矛盾・曖昧さがないか、次に何を確認すべきか | 会話 |
 | [write-prd](skills/write-prd/SKILL.md) | 誰の、どの課題を、どこまで解決するか | `docs/prd/<topic>.md` |
+| [write-specs](skills/write-specs/SKILL.md) | 誰がどの状態で何をすると、どんな結果になるか | `docs/specs/<feature>.md` |
 | [write-work-item](skills/write-work-item/SKILL.md) | イニシアチブ・エピック・ストーリーで何を目指し、どこまで届けるか | `docs/work-items/<type>/<topic>.md` |
 | [write-design-doc](skills/write-design-doc/SKILL.md) | 要求をどう実現し、どう検証するか | `docs/design/<topic>.md` |
 | [write-adr](skills/write-adr/SKILL.md) | なぜその設計判断を選び、何を受け入れたか | `docs/adr/<番号>-<topic>.md` |
@@ -21,7 +22,7 @@
 
 ## 想定実行順序
 
-要求整理から設計検証までの一例。点線は作業項目・判断記録への分岐を示す。必要なスキルから単独で使える。
+要求整理から設計検証までの一例。点線の工程は必要に応じて選ぶ。各スキルは単独でも使える。
 
 ```mermaid
 ---
@@ -48,14 +49,19 @@ flowchart TD
     clarify("要求を深掘り<br/>clarify-requirements") <--> requirements("要求をレビュー<br/>review-requirements")
     requirements --> prd("要求を文書化<br/>write-prd")
     prd --> design("実現方法を設計<br/>write-design-doc")
+    prd -.-> specs("条件別の振る舞いを記録<br/>write-specs")
+    specs -.-> design
     design --> review("設計を検証<br/>review-design")
     prd -.-> items("作業項目へ分割<br/>write-work-item")
     design -.-> adr("選択理由を残す<br/>write-adr")
     classDef optional fill:#FFFFFF,stroke:#64748B,color:#0F172A,stroke-dasharray:4 3
-    class items,adr optional
+    class specs,items,adr optional
 ```
 
 要求レビューの指摘をもとに深掘りへ戻る。途中の会話メモにも、PRD化した後にも使える。
+
+`write-specs` は要求をもとに機能仕様書を作成する。既存コードやテストから現行仕様を復元し、仕様変更が設計・実装・テスト・試作に及ぼす影響も整理できる。
+
 設計レビュー後も必要に応じて設計・作業項目を見直す。ADR は検討中にも作成でき、レビューの完了を採用の合意とは扱わない。
 
 pulse の改善策から要求や作業項目を作る場合は、問題の根拠・対策の採否・効果の測定条件を引き継ぐ。
@@ -77,6 +83,7 @@ pulse の改善策から要求や作業項目を作る場合は、問題の根�
 | ADR | 決定・背景と理由・受け入れる不利益 |
 | Design Doc | 目的・提案する設計・検証計画 |
 | PRD | 課題と目的・スコープ・要求と受け入れ条件 |
+| 機能仕様書 | 条件ごとの操作・応答・状態遷移・副作用・未決事項 |
 | イニシアチブ・エピック・ストーリー | 目的・範囲・成果や完了の確認方法・親子のつながり |
 | 設計レビュー | 指摘・未確認事項・確認範囲と残るリスク |
 
@@ -113,6 +120,8 @@ Codex ではインストール後のスキル一覧から該当スキルを選�
 - 「clarify-requirements で、このヒアリングメモから要求と未決事項を整理して」
 - 「review-requirements で、整理した要求をレビューして。追加で深掘りすべき点を示して」
 - 「write-prd で、この分析メモから社内申請の PRD を作成して。対象は申請者と承認者」
+- 「write-specs で、申請取消の仕様書を作って。通信断の後に取消を再送した場合の申請状態と通知件数も整理して」
+- 「write-specs で、コードとテストから現行のクーポン利用条件を復元して。期限当日も使えるようにした場合の影響を教えて」
 - 「write-work-item で、この PRD をイニシアチブ・エピック・ストーリーに整理して」
 - 「write-work-item で、このストーリーの説明と受け入れ条件を更新して。親エピックとの整合も確認して」
 - 「write-design-doc で、この PRD と既存コードから通知機能を設計して。再送と重複通知も考慮して」
