@@ -203,7 +203,7 @@ Google スライドに接続できるコネクター・API・ブラウザー操�
 
 ## HTMLの説明ページ
 
-- 「explain-visually で、この処理の流れを段階ごとに確認できるHTMLにして」
+- 「explain-visually で、新人開発者が申請データの流れを追える HTML を作って。期限内と期限超過を切り替えて比較したい」
 - 「この二つの設計案の違いと制約を、図と比較表で説明して」
 
 [ひな形](skills/explain-visually/assets/explanation.html) をもとに、図表・説明・出典を一つのページにまとめる。

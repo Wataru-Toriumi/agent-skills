@@ -3,187 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>受付と処理完了を分けて伝える</title>
+  <title>申請の受付から結果の照会まで</title>
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --accent: #075985;
-      --tint: #e0f2fe;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-      color: var(--text);
-      background: var(--paper);
-    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-size: 16px; line-height: 1.8; }
-    main { max-width: 1120px; margin: auto; padding: 48px 32px 64px; }
-    h1, h2, p, figure { margin: 0; }
-    h1 { max-width: 22em; font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.4; }
-    h1 span { display: inline-block; }
-    h2 { font-size: 1.3rem; line-height: 1.5; }
-    p { max-width: 46em; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    .eyebrow { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
-    .lead { margin-top: 16px; text-wrap: pretty; }
-    figure { margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line); }
-    .figure-title { font-weight: 700; }
-    .scroll-hint { display: none; color: var(--muted); font-size: .85rem; }
-    .diagram { overflow-x: auto; margin: 16px 0; }
-    svg { display: block; width: 100%; min-width: 800px; height: auto; }
-    svg text { font-family: inherit; fill: var(--text); font-size: 17px; }
-    .node rect { fill: var(--paper); stroke: #64748b; stroke-width: 1.5; }
-    .node .number { font-size: 13px; fill: var(--muted); }
-    .edge { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
-    .edge-label { font-size: 16px; fill: var(--muted); }
-    .node.is-current rect { fill: var(--tint); stroke: var(--accent); stroke-width: 3; }
-    .node.is-current .number { fill: var(--accent); font-weight: 700; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
-    [hidden] { display: none !important; }
-    button { font: inherit; font-size: .9rem; color: var(--text); background: var(--surface); border: 1px solid #64748b; border-radius: 4px; padding: 7px 12px; cursor: pointer; }
-    button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; text-decoration: underline; text-underline-offset: .2em; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .step-note { min-height: 3.6em; color: var(--muted); }
-    figcaption { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .sections { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; margin-top: 40px; }
-    ol { padding-left: 1.5em; margin: 16px 0 0; }
-    li + li { margin-top: 12px; }
-    .sections p { margin-top: 16px; }
-    details { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 20px; }
-    summary { cursor: pointer; font-weight: 700; }
-    details p { margin-top: 12px; }
-    footer { margin-top: 32px; color: var(--muted); font-size: .85rem; }
-    @media (max-width: 680px) {
-      main { padding: 28px 20px 40px; }
-      figure { padding: 16px; }
-      .scroll-hint { display: block; margin-top: 8px; }
-      .sections { grid-template-columns: 1fr; gap: 28px; }
-      .step-note { min-height: 0; }
+    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 1000px); margin: auto; padding: 5vh 0; }
+    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.4; }
+    p, h2, ol { margin: 0; }
+    header small, footer { font-size: .88rem; color: #486176; }
+    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
+    .bar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    [hidden] { display: none; }
+    button { font: inherit; font-size: .95rem; color: #17466b; background: white; border: 1px solid #7890a8; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; }
+    button[aria-pressed="true"] { color: white; background: #124f79; border-color: #124f79; text-decoration: underline; text-underline-offset: .3em; }
+    button:focus-visible { outline: 3px solid #1266c1; outline-offset: 3px; }
+    button[aria-disabled="true"] { color: #667687; background: #f3f5f7; cursor: default; }
+    ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1.5rem 0; }
+    li { position: relative; border: 1px solid #ced8e3; border-radius: 7px; padding: 1rem; background: #f6f8fb; }
+    li + li::before { content: '→'; position: absolute; inset: calc(50% - 1em) 100% auto auto; width: 2rem; text-align: center; color: #536d84; }
+    h2 { font-size: 1.1rem; }
+    li p { font-size: .94rem; margin-top: .6rem; }
+    [data-path] { padding-top: .6rem; border-top: 1px solid #cbd5e1; }
+    [data-path="accepted"] strong { color: #096449; }
+    [data-path="rejected"] strong { color: #9a3412; }
+    figcaption { border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+    [role="status"] { margin: 1rem 0 0; min-height: 3.5em; font-weight: 600; color: #124f79; }
+    aside { max-width: 48em; }
+    footer { margin-top: 2rem; }
+    @media screen {
+      [data-path].inactive { display: none; }
+      li[aria-current="step"] { background: #e3eff9; outline: 2px solid #124f79; }
+      li[aria-current="step"] h2::after { content: ' ◀'; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .node rect { transition: fill 160ms ease, stroke 160ms ease; }
+    @media (max-width: 760px) {
+      ol { grid-template-columns: 1fr; gap: 1.8rem; margin: 1rem 0; }
+      li { padding: .7rem; }
+      li + li::before { content: '↓'; inset: auto auto 100% calc(50% - 1rem); }
+      button { padding: .35rem .6rem; }
     }
     @media print {
-      :root { background: white; }
-      main { padding: 0; max-width: none; }
-      body { font-size: 11pt; }
-      h1 { font-size: 24pt; }
-      figure { padding: 12px; break-inside: avoid; }
-      svg { min-width: 0; }
-      .diagram { overflow: visible; }
-      .controls, .step-note, .scroll-hint { display: none; }
-      :focus-visible { outline: none; }
-      .node rect { transition: none; }
-      .node.is-current rect { fill: var(--paper); stroke: #64748b; stroke-width: 1.5; }
-      .node.is-current .number { fill: var(--muted); font-weight: 400; }
-      .sections { display: block; margin-top: 24px; }
-      .sections section + section { margin-top: 24px; }
-      details { display: none; }
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      .bar, [role="status"] { display: none; }
+      li, figcaption { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p class="eyebrow">仕組みの説明 / 架空の申請処理</p>
-      <h1><span>受付と処理完了を</span><wbr><span>分けて伝える</span></h1>
-      <p class="lead">受付はその場で応答し、業務処理の結果は後から知らせる例です。</p>
+      <small>処理フロー　／　架空の申請サービス</small>
+      <h1>受付番号が出ても、受理はまだ確定しない</h1>
+      <p>申請を保存した時点で番号を発行します。その後、提出時刻と締切を比べて受理できるか判定します。</p>
     </header>
-
-    <figure aria-labelledby="flow-heading">
-      <p class="figure-title" id="flow-heading">申請を受け付けてから結果を知らせるまで</p>
-      <p class="scroll-hint">図は横にスクロールできます。</p>
-      <div class="diagram" tabindex="0" role="region" aria-label="申請処理の図。狭い画面では横にスクロールできます">
-        <svg viewBox="0 55 900 180" role="img" aria-labelledby="flow-title flow-desc">
-          <title id="flow-title">受付、業務処理、結果通知の三段階</title>
-          <desc id="flow-desc">受付で申請を保存し、受け付けたことを応答する。保存済みの申請を業務処理が取り出す。結果通知では処理の結果を利用者へ知らせる。</desc>
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
-            </marker>
-          </defs>
-          <path class="edge" d="M240 120 H340"/>
-          <path class="edge" d="M560 120 H660"/>
-          <text class="edge-label" x="290" y="82" text-anchor="middle"><tspan x="290">保存済みの</tspan><tspan x="290" dy="20">申請を取り出す</tspan></text>
-          <text class="edge-label" x="610" y="94" text-anchor="middle">結果を渡す</text>
-          <g class="node" data-step="1">
-            <rect x="20" y="105" width="220" height="110" rx="6"/>
-            <text class="number" x="40" y="133">1 / 受付</text>
-            <text x="40" y="165"><tspan x="40">申請を保存し</tspan><tspan x="40" dy="25">受付を応答する</tspan></text>
-          </g>
-          <g class="node" data-step="2">
-            <rect x="340" y="105" width="220" height="110" rx="6"/>
-            <text class="number" x="360" y="133">2 / 業務処理</text>
-            <text x="360" y="165"><tspan x="360">保存された申請を</tspan><tspan x="360" dy="25">処理する</tspan></text>
-          </g>
-          <g class="node" data-step="3">
-            <rect x="660" y="105" width="220" height="110" rx="6"/>
-            <text class="number" x="680" y="133">3 / 結果通知</text>
-            <text x="680" y="165"><tspan x="680">処理の結果を</tspan><tspan x="680" dy="25">利用者へ知らせる</tspan></text>
-          </g>
-        </svg>
+    <figure aria-label="提出時刻による判定の違い">
+      <div class="bar" role="group" aria-label="提出時刻を切り替える" hidden>
+        <strong>提出時刻</strong>
+        <button type="button" data-case="accepted" data-time="17:00">期限内</button>
+        <button type="button" data-case="rejected" data-time="17:01">期限超過</button>
       </div>
-      <div class="controls" role="group" aria-label="説明する段階" hidden>
-        <button type="button" data-select="0" aria-pressed="true">全体</button>
-        <button type="button" data-select="1" aria-pressed="false">1 受付</button>
-        <button type="button" data-select="2" aria-pressed="false">2 業務処理</button>
-        <button type="button" data-select="3" aria-pressed="false">3 結果通知</button>
+      <!-- data-case と data-path を対応させる。分岐前の説明は両経路で共有し、各段階の状態を data-state で示す。 -->
+      <ol>
+        <li>
+          <h2>1　受付</h2>
+          <p class="transfer">申請者 → 受付窓口</p>
+          <p>申請内容と提出時刻を保存し、受付番号を返します。この時点では<strong data-state>未判定</strong>です。</p>
+        </li>
+        <li>
+          <h2>2　期限の判定</h2>
+          <p class="transfer">受付窓口 → 判定処理</p>
+          <p data-path="accepted"><strong>期限内</strong>　17:00 は締切ちょうどなので、台帳に「<b data-state>受理</b>」と記録します。</p>
+          <p data-path="rejected"><strong>期限超過</strong>　17:01 は締切を過ぎているので、台帳に「<b data-state>却下</b>」と記録します。</p>
+        </li>
+        <li>
+          <h2>3　結果の照会</h2>
+          <p class="transfer">照会画面 → 申請者</p>
+          <p data-path="accepted"><strong>期限内</strong>　受付番号で照会すると「<b data-state>受理</b>」と表示されます。</p>
+          <p data-path="rejected"><strong>期限超過</strong>　受付番号で照会すると「<b data-state>却下</b>」と表示されます。申請の記録は残ります。</p>
+        </li>
+      </ol>
+      <div class="bar" role="group" aria-label="説明する段階" hidden>
+        <button type="button" id="overview">全体</button>
+        <button type="button" id="back">前へ</button>
+        <button type="button" id="next">次へ</button>
       </div>
-      <p class="step-note" aria-live="polite" aria-atomic="true">全体：受付の応答後に業務処理が進み、結果を別に知らせます。</p>
-      <figcaption>受付の成功は、業務処理の成功を意味しません。失敗した場合も含め、結果を確認できる経路が必要です。</figcaption>
+      <p role="status" aria-atomic="true" hidden></p>
+      <figcaption>締切は 17:00 です。判定が締切後になっても、提出時刻を基準にします。</figcaption>
     </figure>
-
-    <div class="sections">
-      <section aria-labelledby="states-heading">
-        <h2 id="states-heading">各段階で伝えること</h2>
-        <ol>
-          <li><strong>受付：</strong>申請を保存した事実を伝える。処理完了とは表示しない。</li>
-          <li><strong>業務処理：</strong>受付後に処理する。この例では実行時間と再試行の方式は未定。</li>
-          <li><strong>結果通知：</strong>成功・失敗の結果を伝える。通知方法は別途決める。</li>
-        </ol>
-      </section>
-      <section aria-labelledby="decisions-heading">
-        <h2 id="decisions-heading">設計前に確かめること</h2>
-        <p>結果を待てる時間、通知に失敗した場合の確認方法、同じ申請を再送した場合の扱いは未決です。</p>
-        <p>この図は説明用の仮例です。実装済みの仕組み、計測結果、運用状態を表していません。</p>
-      </section>
-    </div>
-
-    <details>
-      <summary>このひな形の編集方法</summary>
-      <p>題材、図、段階ごとの説明、根拠を依頼内容へ置き換えます。操作が不要ならボタンとスクリプトを省き、静止図だけにできます。この編集用の補足は納品時に削除します。</p>
-    </details>
-    <footer>出典：このひな形のために作成した架空の例。実際の資料では、参照した文書・コード・対象バージョンを記載します。</footer>
+    <aside>
+      <h2>受付番号を受け取ったら</h2>
+      <p>番号を控え、判定後に照会画面で結果を確認してください。判定までの時間は未計測です。</p>
+    </aside>
+    <footer>説明用の架空の仕様です。操作しても申請は送信されません。</footer>
   </main>
   <script>
-    const notes = [
-      '全体：受付の応答後に業務処理が進み、結果を別に知らせます。',
-      '1 / 受付：申請を保存したことを応答します。業務処理はまだ完了していません。',
-      '2 / 業務処理：保存された申請を取り出して処理します。実行時間と再試行の方式は未定です。',
-      '3 / 結果通知：処理の結果を利用者へ知らせます。通知に失敗した場合の扱いは未決です。',
-    ];
-    const buttons = [...document.querySelectorAll('[data-select]')];
-    const nodes = [...document.querySelectorAll('[data-step]')];
-    const note = document.querySelector('.step-note');
-    const diagram = document.querySelector('.diagram');
-    const selectStep = (step) => {
-      buttons.forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.select) === step)));
-      nodes.forEach((node) => node.classList.toggle('is-current', Number(node.dataset.step) === step));
-      note.textContent = notes[step];
-      const current = nodes.find((node) => Number(node.dataset.step) === step);
-      if (current) {
-        const bounds = current.getBoundingClientRect();
-        const frame = diagram.getBoundingClientRect();
-        diagram.scrollLeft += bounds.left - frame.left + bounds.width / 2 - diagram.clientWidth / 2;
-      } else {
-        diagram.scrollLeft = 0;
+    const figure = document.querySelector('figure');
+    const cases = [...figure.querySelectorAll('[data-case]')];
+    const steps = [...figure.querySelectorAll('li')];
+    const statusLine = figure.querySelector('[role="status"]');
+    const overview = document.querySelector('#overview');
+    const back = document.querySelector('#back');
+    const next = document.querySelector('#next');
+    const shortcuts = steps.map((step, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = step.querySelector('h2').textContent;
+      button.addEventListener('click', () => show(i));
+      back.before(button);
+      return button;
+    });
+    let selected = cases[0];
+    let index = -1;
+
+    const show = (position) => {
+      index = Math.max(-1, Math.min(position, steps.length - 1));
+      for (const path of figure.querySelectorAll('[data-path]')) {
+        path.classList.toggle('inactive', path.dataset.path !== selected.dataset.case);
       }
+      for (const button of cases) button.setAttribute('aria-pressed', String(button === selected));
+      steps.forEach((step, i) => {
+        shortcuts[i].setAttribute('aria-pressed', String(i === index));
+        if (i === index) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      overview.setAttribute('aria-pressed', String(index === -1));
+      back.setAttribute('aria-disabled', String(index === -1));
+      next.setAttribute('aria-disabled', String(index === steps.length - 1));
+      const current = steps[index] ?? steps[steps.length - 1];
+      const state = current.querySelector('p:not(.inactive) [data-state]');
+      const label = index === -1 ? '全体' : shortcuts[index].textContent;
+      statusLine.textContent = [label, '受付番号 42', '提出 ' + selected.dataset.time + '（' + selected.textContent + '）', state.textContent].join(' ／ ');
     };
-    buttons.forEach((button) => button.addEventListener('click', () => selectStep(Number(button.dataset.select))));
-    document.querySelector('.controls').hidden = false;
+    cases.forEach(button => button.addEventListener('click', () => {
+      selected = button;
+      show(index);
+    }));
+    overview.addEventListener('click', () => show(-1));
+    back.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    show(-1);
+    figure.querySelectorAll('[hidden]').forEach(element => { element.hidden = false; });
   </script>
 </body>
 </html>
