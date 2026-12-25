@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受付番号を使って判定結果を確認できるようにする</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
+    small, footer { color: #486176; font-size: .88rem; }
+    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
+    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
+    p { max-width: 46em; margin: 0; }
+    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
+    figcaption { margin-top: 1.25rem; color: #334e68; }
+    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+    strong { color: #124f79; }
+    .row { display: grid; grid-template-columns: 5em 1fr 1.3fr 1fr; align-items: center; gap: 1.8rem; }
+    .row + .row { margin-top: 1.5rem; }
+    .row span { position: relative; padding: 1rem .5rem; text-align: center; border: 1px solid #bbc8d6; border-radius: 6px; }
+    .row span + span::before { content: '→'; position: absolute; right: 100%; top: calc(50% - .9em); width: 1.8rem; color: #52677c; }
+    .row .added { background: #e3eff9; border-color: #45769f; color: #0c426a; font-weight: bold; }
+    @media (max-width: 760px) {
+      .paths { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+      .row { grid-template-columns: 1fr; grid-template-rows: auto repeat(3,1fr); text-align: center; }
+      .row + .row { margin: 0; }
+      .row span { display: grid; align-items: center; height: 100%; }
+      .row span + span::before { content: '↓'; inset: auto auto 100% calc(50% - .9em); }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <small>変更前後　／　架空の事例</small>
+    <h1>受付番号を使って判定結果を確認できるようにする</h1>
+    <p>変更案では、通知が届かないときも申請者が自分で結果を確認できます。担当者に問い合わせて回答を待つ手間を減らす狙いです。</p>
+    <figure>
+      <div class="paths">
+        <div class="row">
+          <b>現行</b><span>通知が届かない</span><span>担当者に問い合わせる</span><span>回答で結果を知る</span>
+        </div>
+        <div class="row">
+          <b>変更案</b><span>通知が届かない</span><span class="added">受付番号で照会する</span><span class="added">画面で結果を知る</span>
+        </div>
+      </div>
+      <figcaption>判定が終わった後の確認方法を比較しています。判定の条件と通知の送信方法は変わりません。</figcaption>
+    </figure>
+    <h2>申請者への影響</h2>
+    <p>受付番号を手元に残しておく必要があります。番号を紛失した場合の確認方法は未決です。</p>
+    <h2>効果の確かめ方</h2>
+    <p>導入前後で、申請件数に対する結果確認の問い合わせ件数の割合を比べます。削減効果はまだ測定していません。</p>
+    <footer>説明用に作成した架空の申請サービスの例です。</footer>
+  </main>
+</body>
+</html>
