@@ -52,7 +52,7 @@ flowchart TD
     captions --> media["字幕付き MP4・編集用 SRT"]
     media -. 動画を挿入する場合 .-> slides
     purpose -->|スライド| slides("構成・作成・描画確認<br/>create-slides")
-    purpose -->|説明ページ| explain("図表・説明・操作確認<br/>explain-visually")
+    purpose -->|説明ページ| explain("図表と説明の作成<br/>explain-visually")
     writing --> prose["読みやすく整えた文章"]
     diagram --> rendered["Mermaidソース・SVG／PNG"]
     rendered -. 図が必要な場合 .-> slides
@@ -60,7 +60,7 @@ flowchart TD
     slides -->|Marp| output["発表用HTML・配布用PDF"]
     slides -->|PowerPoint| pptx["ローカル動画を埋め込んだ PPTX"]
     slides -->|Google スライド| deck["編集用 Google スライド"]
-    explain --> page["共有用の単一HTML"]
+    explain -->|polish-writing で推敲| page["表示・操作を確認した単一HTML"]
 ```
 
 旧 `create-marp-slides` の呼び出しは `create-slides` に変更する。Marp と Google スライドのどちらもこのスキルを使う。
@@ -208,6 +208,7 @@ Google スライドに接続できるコネクター・API・ブラウザー操�
 
 構成図・技術解説・[処理フロー](skills/explain-visually/assets/explanation.html)・変更前後・技術選定・障害解説のひな形から目的に合うものを選ぶ。
 [読み手に合わせて](skills/explain-visually/examples/audiences.md)最初の図と説明の詳しさを変え、図表・説明・出典を一つのページにまとめる。
+作成・更新のたびに `polish-writing` で本文と図表の文面をまとめて推敲する。
 HTMLだけをダウンロードしてブラウザーで開けるようにし、オフライン・狭い画面・キーボード操作・印刷時の表示を確認する。
 レビュー結果を受け取る場合は、指摘と根拠を保って説明する。表示を整えることと、要求や設計の妥当性を判断することは分ける。
 
