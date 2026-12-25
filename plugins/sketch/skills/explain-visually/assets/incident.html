@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>判定の遅延は解消。処理が止まった原因は調査中</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
+    small, footer { color: #486176; font-size: .88rem; }
+    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
+    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
+    p { max-width: 46em; margin: 0; }
+    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
+    figcaption { margin-top: 1.25rem; color: #334e68; }
+    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+    strong { color: #124f79; }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: 4em 1fr; gap: 1rem; }
+    time { font-variant-numeric: tabular-nums; font-weight: bold; color: #124f79; }
+    li p { position: relative; padding: 0 0 1.2rem 1.5rem; border-left: 2px solid #b5c6d7; }
+    li p::before { content: ''; position: absolute; top: .5em; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: #124f79; }
+    li:first-child p::before { background: #aa4218; }
+    li:last-child p { border-color: transparent; padding-bottom: 0; }
+    li:last-child p::before { background: #096449; }
+    b { display: block; }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <small>障害解説　／　架空の事例</small>
+    <h1>判定の遅延は解消。処理が止まった原因は調査中</h1>
+    <p>9時から9時25分までに申請した12件の判定が遅れました。申請の受付は継続し、9時40分に全12件の結果が照会できることを確認しました。</p>
+    <figure>
+      <ol>
+        <li><time>09:00</time><p><b>判定が停止</b>処理ログに残る最後の判定を確認。受付だけが続く。</p></li>
+        <li><time>09:10</time><p><b>遅延を検知</b>未判定の申請が残り続け、監視から運用担当に通知が届く。</p></li>
+        <li><time>09:25</time><p><b>判定を再開</b>ワーカーを再起動。台帳には未判定の申請が12件残る。</p></li>
+        <li><time>09:40</time><p><b>影響の解消を確認</b>台帳の12件すべてに判定結果があり、照会画面にも反映済み。</p></li>
+      </ol>
+      <figcaption>時刻はすべて同日の日本時間。処理再開から、遅れていた全件の結果を確認するまでに15分かかりました。</figcaption>
+    </figure>
+    <h2>原因の調査</h2>
+    <p>再起動後に判定が進んだことは処理ログで確認済みです。停止直前の記録が不足しており、原因は特定できていません。</p>
+    <h2>追加調査と再発防止</h2>
+    <p>次回の停止時にワーカーの状態を記録する案を検討中です。停止自体を防ぐ対策は、原因を特定した後に決めます。</p>
+    <footer>この例の時刻と件数は架空の処理ログ・申請台帳・照会記録に基づきます。</footer>
+  </main>
+</body>
+</html>

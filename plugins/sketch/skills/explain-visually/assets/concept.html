@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同じ申請を送り直しても、登録は1件</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
+    small, footer { color: #486176; font-size: .88rem; }
+    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
+    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
+    p { max-width: 46em; margin: 0; }
+    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
+    figcaption { margin-top: 1.25rem; color: #334e68; }
+    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+    strong { color: #124f79; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    li { display: grid; grid-template-columns: 1fr auto 1.3fr auto 1fr; align-items: center; gap: 1rem; }
+    li + li { margin-top: 1.2rem; }
+    li > span { background: #f1f5f9; padding: .8rem; text-align: center; border-radius: 6px; }
+    li > span:last-child { background: #dff2eb; }
+    b { display: block; }
+    i { font-style: normal; color: #486176; }
+    @media (max-width: 700px) {
+      li { grid-template-columns: 1fr; gap: .25rem; }
+      i { text-align: center; transform: rotate(90deg); }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <small>技術解説　／　架空の事例</small>
+    <h1>同じ申請を送り直しても、登録は1件</h1>
+    <p>送信中に通信が切れると、申請が届いたか分かりません。この例では、同じ申請に同じ目印を付けて送り直すと、最初の受付番号を受け取れます。</p>
+    <figure>
+      <ol>
+        <li>
+          <span><b>初回の送信</b>目印 A</span>
+          <i aria-hidden="true">→</i>
+          <span><b>申請を保存</b>受付番号 42 を発行</span>
+          <i aria-hidden="true">→</i>
+          <span><b>登録は1件</b>応答は届かず</span>
+        </li>
+        <li>
+          <span><b>同じ内容を再送</b>目印 A</span>
+          <i aria-hidden="true">→</i>
+          <span><b>保存済みの申請を照合</b>受付番号 42 を再利用</span>
+          <i aria-hidden="true">→</i>
+          <span><b>登録は1件のまま</b>番号 42 が届く</span>
+        </li>
+      </ol>
+      <figcaption>同じ操作を繰り返しても登録結果が変わらない性質を、ここでは<strong>冪等性</strong>と呼びます。</figcaption>
+    </figure>
+    <h2>同じ申請だとどう見分けるか</h2>
+    <p>送信側は初回に目印となるキーを作ります。受付側は申請者ごとにキーと受付番号を記録し、再送時に照合します。</p>
+    <h2>重複を防げる範囲</h2>
+    <p>同じ申請者が、キーの保存期間内に同じキーと内容で再送した場合に限ります。通知の回数は別に確認が必要です。</p>
+    <footer>説明用に作成した架空の申請サービスの例です。</footer>
+  </main>
+</body>
+</html>

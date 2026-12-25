@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>窓口での待ち時間を抑えるなら受付後に判定</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
+    small, footer { color: #486176; font-size: .88rem; }
+    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
+    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
+    p { max-width: 46em; margin: 0; }
+    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
+    figcaption { margin-top: 1.25rem; color: #334e68; }
+    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+    strong { color: #124f79; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ced8e3; overflow-wrap: anywhere; }
+    thead { background: #f1f5f9; }
+    tr > :first-child { width: 21%; }
+    tr > :last-child { background: #e3eff9; }
+    @media (max-width: 600px) {
+      figure { padding: .6rem; }
+      th, td { padding: .65rem .3rem; font-size: .9rem; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <small>技術選定　／　架空の事例</small>
+    <h1>窓口での待ち時間を抑えるなら受付後に判定</h1>
+    <p>この設計案では、窓口での待ち時間を抑えることを優先します。申請者が後で結果を確認できることが採用の条件です。</p>
+    <figure>
+      <table aria-label="窓口での待ち時間と運用負担の比較">
+        <thead><tr><th scope="col">判断軸</th><th scope="col">その場で判定</th><th scope="col">受付後に判定</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">窓口で待つ範囲</th><td>保存と判定の完了まで</td><td>保存と受付番号の発行まで</td></tr>
+          <tr><th scope="row">結果の確認</th><td>申請時に回答を受け取る</td><td>後で受付番号から照会する</td></tr>
+          <tr><th scope="row">障害対応</th><td>応答が途切れた申請の成否を確認する</td><td>未処理の滞留を検知し、処理を再開する</td></tr>
+        </tbody>
+      </table>
+      <figcaption>両案とも同じ保存処理と判定規則を使います。実際の待ち時間と運用費は未測定です。</figcaption>
+    </figure>
+    <h2>判断が変わる条件</h2>
+    <p>窓口で結果まで伝える必要があれば、その場で判定する案を優先します。混雑時にも許容時間内に判定できるか、採用前に確かめます。</p>
+    <h2>決定前に確認すること</h2>
+    <p>後日の照会を利用者が受け入れられるか、運用担当が判定の遅れを検知して対応できるかは未確認です。</p>
+    <footer>説明用に作成した架空の申請サービスの例です。</footer>
+  </main>
+</body>
+</html>
