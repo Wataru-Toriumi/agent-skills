@@ -69,3 +69,11 @@ arrow 化では初期化前の呼び出しを避け、`asserts` 関数は変数�
 補助コードはプラグイン内の `scripts/`、スキルの資料は `skills/<skill-name>/references/` などに置く。
 プラグイン単位でコピーされるため、外部への相対参照やシンボリックリンクに依存させない。
 全体の配置とマニフェストの仕様は [リポジトリの構成](repository-structure.md) を参照する。
+
+## スライドの検査を試す
+
+`mise run check` は同梱のテーマ、CSV、図表の整合性も検査する。[Playwright と Chromium](../plugins/sketch/skills/create-slides/references/automatic-checks.md#実行する)を利用できる環境では、次のコマンドでブラウザーのテストも有効にする。Playwright は実行ディレクトリから読み込むため、資料用プロジェクトからテストファイルを絶対パスで指定してもよい。
+
+```sh
+SLIDE_BROWSER_TEST=1 node --test tests/slide-quality.test.ts
+```

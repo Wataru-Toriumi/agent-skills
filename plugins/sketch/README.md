@@ -177,6 +177,7 @@ Markdown の Mermaid ブロックや `.mmd` ソースを出力し、必要に応
 日本語向けの [テーマ](skills/create-slides/assets/theme.css) と [提案・技術説明・活動報告のひな形](skills/create-slides/references/marp.md#用途別のひな形) を同梱する。
 活動報告には、架空の問い合わせデータを使った[集計例とグラフの選び方](skills/create-slides/references/data-visualization.md)がある。
 標準のほかに[7つのテーマ](skills/create-slides/references/themes.md)を選べる。たとえば「活動報告を Data テーマで作り、表示の崩れを確認して」と指定する。
+単一 HTML では [Playwright を使った自動検査](skills/create-slides/references/automatic-checks.md)と目視確認を組み合わせ、問題があれば修正して再出力する。
 聞き手と持ち時間に合わせて話の順序を決め、[比較・図解・意思決定などの配置](skills/create-slides/references/layouts.md)を選ぶ。
 編集用ソースと、発表用のフェード付き HTML・配布用の静止 PDF を出力する。形式の指定があればそちらを優先する。
 HTML は図やアイコンを埋め込んだ1ファイルとして共有できる。ダウンロードして対応ブラウザーで開くと、オフラインでもページ操作やアニメーションが動く。

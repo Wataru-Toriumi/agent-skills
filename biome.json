@@ -1,7 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
   "files": {
-    "includes": ["scripts/**/*.ts", "tests/**/*.ts", "biome.json"]
+    "includes": [
+      "scripts/**/*.ts",
+      "plugins/sketch/skills/create-slides/scripts/*.ts",
+      "tests/**/*.ts",
+      "biome.json"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
