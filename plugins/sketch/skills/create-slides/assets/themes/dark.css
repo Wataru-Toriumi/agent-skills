@@ -1,0 +1,19 @@
+/* @theme sketch-dark */
+@import 'sketch-slides';
+
+section, section.lead {
+  --paper: #101122;
+  --ink: #f6f6ff;
+  --muted: #c4c6df;
+  --accent: #c2afff;
+  --tint: #292948;
+  --progress-track: #49496a;
+  --table-head: #503994;
+}
+section.cover { background-image: radial-gradient(ellipse at 90% 100%, #403175, transparent 65%); }
+section.focus .metric { margin-bottom: 38px; font-size: 108px; }
+section :is(tr, td, th) { background: #1a1c32; color: var(--ink); border-color: #53557e; }
+section pre, section :not(pre) > code { background: #f6f6ff; color: #14182b; }
+section .progress-marker img { filter: brightness(0) invert(1); }
+/* Transparent diagrams in the bundled decks use dark labels. */
+section.exhibit img, section .animated-flow img { background: #f7f8fa; border-radius: 8px; }

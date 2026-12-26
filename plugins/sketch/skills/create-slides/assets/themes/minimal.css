@@ -1,0 +1,19 @@
+/* @theme sketch-minimal */
+@import 'sketch-slides';
+
+section, section.lead {
+  --paper: #fff;
+  --ink: #18191b;
+  --accent: #1554bd;
+  --muted: #545968;
+  --tint: #f2f5fa;
+  --table-head: #292e36;
+  --progress-track: #e4e8ed;
+  --title-rule: transparent;
+}
+section.cover { place-content: center start; }
+section h2 { letter-spacing: -0.045em; }
+section.comparison tr th { color: var(--ink); background: #fff; border-bottom: 3px solid; }
+section.comparison :is(td, th) { border-width: 0 0 1px; padding-block: 12px; }
+section.comparison td:first-child { background: transparent; }
+section.lead .progress-marker img { filter: none; }
