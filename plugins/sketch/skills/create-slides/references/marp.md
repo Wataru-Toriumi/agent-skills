@@ -1,6 +1,17 @@
 # Marp の記法
 
-利用する Marp とブラウザーを確認し、[テーマ CSS](../assets/theme.css)、[デッキひな形](../assets/deck-template.md)、同梱の画像を相対配置を保ってコピーする。指定のテーマや既存デッキがあればそれを優先する。
+## 用途別のひな形
+
+指定のテーマや既存デッキを優先する。新規作成では次の見本から依頼に近いものを選ぶ。見本の枚数や順序は持ち時間と目的に合わせて変える。
+
+| 用途 | ひな形 | 使う素材 |
+| --- | --- | --- |
+| 提案 | [レビューを小さく始める](../assets/deck-template.md) | 表紙の branches.svg、進捗アイコン、review-flow の図と編集用ソース |
+| 技術説明 | [検索結果が一つ前に戻るのはなぜ？](../assets/technical-template.md) | [応答順の模式図](../assets/images/search-order.svg)。図、表、コードで同じ例を追う |
+| 活動報告 | [4月の問い合わせ対応](../assets/report-template.md) | [受付集計](../assets/report-data.csv)、[分類別集計](../assets/late-counts.csv)、[推移図](../assets/images/response-trend.svg)、[内訳図](../assets/images/late-counts.svg) |
+
+利用する Marp とブラウザーを確認する。選んだ Markdown を `slides.md` としてコピーし、同じ場所に[テーマ CSS](../assets/theme.css)と必要な CSV、`images/` に該当する図とソースを置く。
+活動報告の数値は架空の例。実データに差し替え、[計算例と照合手順](data-visualization.md#活動報告の計算例)に沿って画像と文章も更新する。納品前に実データの共有範囲を確認する。
 
 ## 同梱テーマの使い方
 
@@ -102,7 +113,7 @@ HTMLでは同じ `view-transition-name` を持つ画像がページ間を滑ら�
 
 Mermaid は先に画像化する。独自の HTML や JavaScript を埋め込む前に、その機能が利用先で対応しているかを確かめる。
 
-ひな形には [Mermaid ソース](../assets/images/review-flow.mmd)、[静止 SVG](../assets/images/review-flow.svg)、[動的 SVG](../assets/images/review-flow-animated.svg) を同梱している。
+提案用のひな形には [Mermaid ソース](../assets/images/review-flow.mmd)、[静止 SVG](../assets/images/review-flow.svg)、[動的 SVG](../assets/images/review-flow-animated.svg) を同梱している。
 編集用ソースでは `images/` の配置を保つ。図を変えたら両方の SVG と HTML・PDF を再生成し、[配布用 HTML に埋め込む](standalone-html.md)。
 Mermaid 12.3以降に対応した CLI で、デッキのディレクトリから次のように描画する。
 

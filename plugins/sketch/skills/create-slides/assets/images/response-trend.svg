@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" font-family="Noto Sans CJK JP, Yu Gothic, sans-serif" font-size="24" fill="#172b3a">
+  <title>4月の受付期間別の期限内回答率（架空）</title>
+  <desc>縦軸は70%から100%。最初の区間は80%、次は85%、後半の二区間は目標の90%。</desc>
+  <!-- Period end day d maps to x = 80 + 30d. Rate r in percent maps to y = 30 + 7(100-r). -->
+  <g stroke="#c1ccd9" stroke-width="2">
+    <path d="M100 30H1040M100 170H1040M100 240H1040"/>
+    <path d="M100 100H1040" stroke="#08776b" stroke-width="3" stroke-dasharray="10 7"/>
+  </g>
+  <g text-anchor="end">
+    <text x="86" y="38">100%</text><text x="86" y="108">90%</text>
+    <text x="86" y="178">80%</text><text x="86" y="248">70%</text>
+  </g>
+  <text x="1052" y="108" fill="#08776b">目標</text>
+  <path d="M290 170L500 135L710 100H980" stroke="#1d4ed8" stroke-width="6" fill="none"/>
+  <g fill="#1d4ed8" stroke="white" stroke-width="3">
+    <circle cx="290" cy="170" r="10"/><circle cx="500" cy="135" r="10"/>
+    <circle cx="710" cy="100" r="10"/><circle cx="980" cy="100" r="10"/>
+  </g>
+  <g text-anchor="middle">
+    <g fill="#1d4ed8" font-weight="700" font-size="30">
+      <text x="290" y="146">80%</text><text x="500" y="202">85%</text>
+      <text x="710" y="76">90%</text><text x="980" y="76">90%</text>
+    </g>
+    <text x="290" y="282">1〜7日</text><text x="500" y="282">8〜14日</text>
+    <text x="710" y="282">15〜21日</text><text x="980" y="282">22〜30日</text>
+  </g>
+</svg>
