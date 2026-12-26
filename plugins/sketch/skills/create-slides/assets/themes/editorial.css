@@ -1,0 +1,17 @@
+/* @theme sketch-editorial */
+@import 'sketch-slides';
+
+section {
+  --paper: #fff8ea;
+  --ink: #30251f;
+  --accent: #a33319;
+  --tint: #f8e6d5;
+  --table-head: #72351f;
+  --muted: #704f3e;
+}
+section.lead { --paper: #572316; --accent: #ffc49c; --tint: #753522; --muted: #ffe0c6; }
+section.cover { place-content: end start; padding-block: 96px; }
+section h1, section h2, section .metric { font-family: Georgia, 'Noto Serif CJK JP', 'Yu Mincho', serif; }
+section.focus .metric { margin-bottom: 38px; font-size: 120px; letter-spacing: -0.045em; }
+section.comparison :is(td, th) { border-width: 0 0 1px; padding-block: 12px; }
+section header { letter-spacing: 0.12em; }

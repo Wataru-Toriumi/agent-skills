@@ -14,6 +14,7 @@ pnpm exec marp slides.md --html --theme-set ./theme.css --pdf -o slides.pdf
 pnpm exec marp slides.md --html --theme-set ./theme.css --images png -o preview.png
 ```
 
+[追加テーマ](themes.md)では上の全コマンドに共通 CSS と追加 CSS の両方を登録する。
 `--images png` は全ページ、`--image png` は先頭ページだけを出力する。全ページの確認には前者を使う。
 `--html` はひな形の進捗アイコンと図の再生切り替えに必要。画像を含む変換では下記の `--allow-local-files` も指定する。
 PDF・PPTX・画像への変換には対応ブラウザーが必要。画像生成が成功しても、配置やフォントの正しさは別に確認する。
