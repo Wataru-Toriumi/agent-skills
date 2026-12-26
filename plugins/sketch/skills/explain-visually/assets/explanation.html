@@ -5,47 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>申請の受付から結果の照会まで</title>
   <style>
+    :root {
+      --paper: #fff; --ink: #15243b; --muted: #485e75; --line: #c9d4df; --wash: #f3f6fa;
+      --accent: #184dcc; --tint: #e8f0ff; --arrow: #60768e;
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111925; --ink: #eef4ff; --muted: #b3c3d7; --line: #40536b; --wash: #1a2637;
+        --accent: #9cbfff; --tint: #21385b; --arrow: #96abc2;
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
-    main { width: min(100% - 36px, 1000px); margin: auto; padding: 5vh 0; }
-    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.4; }
-    p, h2, ol { margin: 0; }
-    header small, footer { font-size: .88rem; color: #486176; }
-    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
-    .bar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 63rem); margin: auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    header small { display: flex; align-items: center; gap: .65rem; font-weight: 650; color: var(--muted); }
+    header small::before { content: ""; width: 1.8rem; border-top: 4px solid var(--accent); }
+    h1 { margin: .45em 0 .35em; font-size: clamp(1.6rem, 3.7vw, 2.5rem); line-height: 1.4; text-wrap: balance; }
+    h1 span { display: inline-block; }
+    h2 { margin: 0 0 .35em; font-size: 1.16rem; }
+    p { margin: 0; max-width: 50em; }
+    h1 + p { color: var(--muted); font-size: 1.06rem; }
+    figure { margin: 1.8rem 0; }
+    figcaption, footer { font-size: .9rem; color: var(--muted); }
+    figcaption { margin-top: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    svg[aria-hidden] { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    @media print {
+      main { width: 100%; padding: 0; }
+      h1 { font-size: 1.7rem; }
+      figure, section { break-inside: avoid; }
+    }
+    :root { --ok: #145d4a; --done: #ddf2e9; --error: #922d3e; --fail: #fde4e4; }
+    @media screen and (prefers-color-scheme: dark) {
+      :root { --ok: #a9ebd2; --done: #203d34; --error: #ffc4ca; --fail: #49262e; }
+    }
+    figure { border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
     [hidden] { display: none; }
-    button { font: inherit; font-size: .95rem; color: #17466b; background: white; border: 1px solid #7890a8; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; }
-    button[aria-pressed="true"] { color: white; background: #124f79; border-color: #124f79; text-decoration: underline; text-underline-offset: .3em; }
-    button:focus-visible { outline: 3px solid #1266c1; outline-offset: 3px; }
-    button[aria-disabled="true"] { color: #667687; background: #f3f5f7; cursor: default; }
-    ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1.5rem 0; }
-    li { position: relative; border: 1px solid #ced8e3; border-radius: 7px; padding: 1rem; background: #f6f8fb; }
-    li + li::before { content: '→'; position: absolute; inset: calc(50% - 1em) 100% auto auto; width: 2rem; text-align: center; color: #536d84; }
-    h2 { font-size: 1.1rem; }
-    li p { font-size: .94rem; margin-top: .6rem; }
-    [data-path] { padding-top: .6rem; border-top: 1px solid #cbd5e1; }
-    [data-path="accepted"] strong { color: #096449; }
-    [data-path="rejected"] strong { color: #9a3412; }
-    figcaption { border-top: 1px solid #cbd5e1; padding-top: 1rem; }
-    [role="status"] { margin: 1rem 0 0; min-height: 3.5em; font-weight: 600; color: #124f79; }
-    aside { max-width: 48em; }
-    footer { margin-top: 2rem; }
+    .bar:first-child { border-bottom: 1px solid var(--line); padding: 1rem 1.4rem; }
+    .bar:first-child strong { margin-right: .5rem; }
+    .bar:first-child span { margin-left: auto; color: var(--muted); font-size: .95rem; }
+    button { font: inherit; font-size: .95rem; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--paper); border-radius: .45rem; padding: .4rem .85rem; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    button:hover:not([aria-disabled="true"]) { border-color: var(--accent); }
+    button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); text-decoration: underline; text-underline-offset: .32em; }
+    button[aria-disabled="true"] { color: var(--muted); background: var(--wash); font-weight: 400; cursor: default; }
+    ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 1.5rem; background: var(--wash); }
+    li { position: relative; border-radius: .55rem; background: var(--paper); border: 1px solid var(--line); padding: 1.15rem; }
+    li + li::before { content: "→"; position: absolute; right: 100%; top: calc(50% - .875em); width: 2rem; font-size: 1.35rem; color: var(--arrow); text-align: center; }
+    li svg { color: var(--muted); }
+    li h2 { margin: .35rem 0 0; }
+    li p { font-size: .95rem; }
+    .transfer { margin-bottom: .7rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    [data-state] { white-space: nowrap; }
+    [data-path] strong { display: inline-block; font-size: .85rem; border-radius: .25rem; padding: 0 .45rem; }
+    [data-path="accepted"] strong { color: var(--ok); background: var(--done); }
+    [data-path="rejected"] strong { color: var(--error); background: var(--fail); }
+    [data-path] + [data-path] { margin-top: .7rem; }
+    ol + .bar { padding: 1.1rem 1.4rem 0; }
+    #back { margin-left: auto; }
+    [role="status"] { font-weight: 650; padding: 1rem 1.4rem 0; font-variant-numeric: tabular-nums; }
+    figcaption { padding: 0 1.4rem 1rem; }
     @media screen {
       [data-path].inactive { display: none; }
-      li[aria-current="step"] { background: #e3eff9; outline: 2px solid #124f79; }
-      li[aria-current="step"] h2::after { content: ' ◀'; }
+      [data-path] + [data-path] { margin-top: 0; }
+      li[aria-current="step"] { outline: 2px solid var(--accent); }
+      li[aria-current="step"] svg { color: var(--accent); }
+      li[aria-current="step"]::after { content: "現在地"; position: absolute; right: 1rem; top: 1rem; color: var(--accent); font-size: .84rem; font-weight: bold; }
+    }
+    @media (max-width: 460px) {
+      .bar:first-child span { display: none; }
     }
     @media (max-width: 760px) {
-      ol { grid-template-columns: 1fr; gap: 1.8rem; margin: 1rem 0; }
-      li { padding: .7rem; }
-      li + li::before { content: '↓'; inset: auto auto 100% calc(50% - 1rem); }
-      button { padding: .35rem .6rem; }
+      ol { grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem; }
+      li { padding: .85rem; }
+      li svg { float: left; margin-right: .65rem; width: 1.6rem; height: 1.6rem; }
+      li h2 { margin-top: 0; font-size: 1.04rem; }
+      li + li::before { content: "↓"; inset: auto auto 100% calc(50% - 1rem); line-height: 1.5rem; font-size: 1.1rem; }
+      button { padding: .45rem .6rem; }
+      .bar:first-child, ol + .bar, [role="status"], figcaption { padding-inline: .85rem; }
+      #back { margin-left: 0; }
     }
     @media print {
-      body { background: white; font-size: 11pt; }
-      main { width: 100%; padding: 0; }
-      .bar, [role="status"] { display: none; }
-      li, figcaption { break-inside: avoid; }
+      .bar, [role="status"], li svg { display: none; }
+      li { break-inside: avoid; }
     }
   </style>
 </head>
@@ -53,7 +96,7 @@
   <main>
     <header>
       <small>処理フロー　／　架空の申請サービス</small>
-      <h1>受付番号が出ても、受理はまだ確定しない</h1>
+      <h1><span>受付番号が出ても、</span><span>受理はまだ確定しない</span></h1>
       <p>申請を保存した時点で番号を発行します。その後、提出時刻と締切を比べて受理できるか判定します。</p>
     </header>
     <figure aria-label="提出時刻による判定の違い">
@@ -61,21 +104,25 @@
         <strong>提出時刻</strong>
         <button type="button" data-case="accepted" data-time="17:00">期限内</button>
         <button type="button" data-case="rejected" data-time="17:01">期限超過</button>
+        <span>締切 17:00</span>
       </div>
       <!-- data-case と data-path を対応させる。分岐前の説明は両経路で共有し、各段階の状態を data-state で示す。 -->
       <ol>
         <li>
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4"/></svg>
           <h2>1　受付</h2>
           <p class="transfer">申請者 → 受付窓口</p>
           <p>申請内容と提出時刻を保存し、受付番号を返します。この時点では<strong data-state>未判定</strong>です。</p>
         </li>
         <li>
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2"/></svg>
           <h2>2　期限の判定</h2>
           <p class="transfer">受付窓口 → 判定処理</p>
-          <p data-path="accepted"><strong>期限内</strong>　17:00 は締切ちょうどなので、台帳に「<b data-state>受理</b>」と記録します。</p>
-          <p data-path="rejected"><strong>期限超過</strong>　17:01 は締切を過ぎているので、台帳に「<b data-state>却下</b>」と記録します。</p>
+          <p data-path="accepted"><strong>期限内</strong>　締切ちょうどの 17:00 に提出。台帳に「<b data-state>受理</b>」と記録します。</p>
+          <p data-path="rejected"><strong>期限超過</strong>　締切を過ぎた 17:01 に提出。台帳に「<b data-state>却下</b>」と記録します。</p>
         </li>
         <li>
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg>
           <h2>3　結果の照会</h2>
           <p class="transfer">照会画面 → 申請者</p>
           <p data-path="accepted"><strong>期限内</strong>　受付番号で照会すると「<b data-state>受理</b>」と表示されます。</p>

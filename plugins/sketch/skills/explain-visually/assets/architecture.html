@@ -5,49 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>申請の保存と期限の判定はどこで行うか</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
-    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
-    small, footer { color: #486176; font-size: .88rem; }
-    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
-    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
-    p { max-width: 46em; margin: 0; }
-    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
-    figcaption { margin-top: 1.25rem; color: #334e68; }
-    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
-    strong { color: #124f79; }
-    .map { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center; gap: .7rem; }
-    .node { border: 1px solid #879bb0; padding: 1rem .5rem; border-radius: 6px; background: #f6f8fb; }
-    .map strong { display: block; }
-    .store { grid-row: span 3; align-self: stretch; display: grid; align-content: center; background: #e3eff9; border: 2px solid #45769f; }
-    .edge { font-size: .92rem; color: #334e68; }
-    .edge span { display: block; font-size: 1.5rem; line-height: 1.1; }
-    @media (max-width: 680px) {
-      .map { grid-template-columns: 1fr; }
-      .store { grid-row: 1; }
-      .edge span { display: none; }
+    :root {
+      --paper: #fff; --ink: #15243b; --muted: #485e75; --line: #c9d4df; --wash: #f3f6fa;
+      --accent: #184dcc; --tint: #e8f0ff; --arrow: #60768e;
     }
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111925; --ink: #eef4ff; --muted: #b3c3d7; --line: #40536b; --wash: #1a2637;
+        --accent: #9cbfff; --tint: #21385b; --arrow: #96abc2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 63rem); margin: auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    header small { display: flex; align-items: center; gap: .65rem; font-weight: 650; color: var(--muted); }
+    header small::before { content: ""; width: 1.8rem; border-top: 4px solid var(--accent); }
+    h1 { margin: .45em 0 .35em; font-size: clamp(1.6rem, 3.7vw, 2.5rem); line-height: 1.4; text-wrap: balance; }
+    h1 span { display: inline-block; }
+    h2 { margin: 0 0 .35em; font-size: 1.16rem; }
+    p { margin: 0; max-width: 50em; }
+    h1 + p { color: var(--muted); font-size: 1.06rem; }
+    figure { margin: 1.8rem 0; }
+    figcaption, footer { font-size: .9rem; color: var(--muted); }
+    figcaption { margin-top: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    svg[aria-hidden] { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     @media print {
-      body { background: white; font-size: 11pt; }
       main { width: 100%; padding: 0; }
-      figure { break-inside: avoid; }
+      h1 { font-size: 1.7rem; }
+      figure, section { break-inside: avoid; }
+    }
+    .map { display: grid; grid-template-columns: 1fr 1.25fr .95fr; gap: 1.25rem 0; padding: clamp(1rem, 3vw, 2rem); background: var(--wash); }
+    .node, .store { border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); }
+    .node { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; padding: 1rem; }
+    .node svg { grid-row: span 2; color: var(--muted); }
+    .node span, .edge { color: var(--muted); font-size: .92rem; }
+    .edge { align-self: center; text-align: center; }
+    .edge i { display: block; position: relative; margin: .5rem 0; border-top: 2px solid var(--arrow); }
+    .edge i::after { content: ""; position: absolute; right: 0; top: -6px; border: solid transparent; border-width: 5px 0 5px 10px; border-left-color: var(--arrow); }
+    .edge span { display: block; }
+    .read { transform: rotate(180deg); }
+    .store { grid-area: 1 / 3 / 4; display: grid; justify-items: center; align-content: center; border: 2px solid var(--accent); background: var(--tint); }
+    .store svg, .store strong { color: var(--accent); }
+    .store strong { margin: .4rem 0 .8rem; font-size: 1.35rem; }
+    .store span { width: 75%; border-top: 1px solid var(--line); padding: .4rem; text-align: center; }
+    @media screen and (max-width: 750px) {
+      .map { grid-template-columns: 1fr; gap: 0; }
+      .store { grid-area: 1 / 1; padding: 1rem; grid-template-columns: repeat(3, 1fr); }
+      .store svg, .store strong { grid-column: 1 / -1; }
+      .store span { width: 100%; padding: .25rem 0; }
+      .node { margin-top: 1rem; border-radius: .65rem .65rem 0 0; padding-bottom: .65rem; }
+      .edge { background: var(--paper); text-align: left; padding: .65rem 1rem; border: 1px solid var(--line); border-top: none; border-radius: 0 0 .65rem .65rem; }
+      .edge i { display: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <small>システム構成　／　架空の事例</small>
-    <h1>申請の保存と期限の判定はどこで行うか</h1>
-    <p>受付 API が申請を保存し、判定ワーカーが後から結果を記録します。両者をつなぐのは、受付番号で識別する申請台帳です。</p>
+    <header>
+      <small>システム構成　／　架空の事例</small>
+      <h1><span>申請の保存と</span><span>期限の判定はどこで行うか</span></h1>
+      <p>受付 API が申請台帳に申請を保存し、判定ワーカーが後から同じ受付番号の申請に結果を記録します。</p>
+    </header>
     <figure>
       <div class="map">
-        <div class="node"><strong>受付 API</strong>申請者に番号を返す</div>
-        <div class="edge">台帳に申請と提出時刻を保存<span aria-hidden="true">⟶</span></div>
-        <div class="node store"><strong>申請台帳</strong>受付番号<br>提出時刻<br>判定結果</div>
-        <div class="node"><strong>照会 API</strong>申請者に結果を返す</div>
-        <div class="edge">番号に対応する結果を台帳から取得<span aria-hidden="true">⟵</span></div>
-        <div class="node"><strong>判定ワーカー</strong>提出時刻と締切を比較</div>
-        <div class="edge">台帳から未判定の申請を取得<br>判定結果を台帳に記録<span aria-hidden="true">⟷</span></div>
+        <div class="store">
+          <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24"><path d="M3 6a9 3.5 0 1 1 18 0 9 3.5 0 1 1-18 0 M3 6v12a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0"/></svg>
+          <strong>申請台帳</strong>
+          <span>受付番号</span><span>提出時刻</span><span>判定結果</span>
+        </div>
+        <div class="node"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4"/></svg><b>受付 API</b><span>申請者に番号を返す</span></div>
+        <div class="edge">申請と提出時刻を台帳に保存<i></i></div>
+        <div class="node"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2"/></svg><b>判定ワーカー</b><span>提出時刻と締切を比較</span></div>
+        <div class="edge">未判定の申請を台帳から取得<i class="read"></i><span>判定結果を台帳に記録</span><i></i></div>
+        <div class="node"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg><b>照会 API</b><span>申請者に結果を返す</span></div>
+        <div class="edge">番号に対応する結果を台帳から取得<i class="read"></i></div>
       </div>
       <figcaption>受付 API は台帳への保存完了を待ちます。ワーカーによる判定は受付の応答後に進みます。</figcaption>
     </figure>

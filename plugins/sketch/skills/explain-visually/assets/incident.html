@@ -5,51 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>判定の遅延は解消。処理が止まった原因は調査中</title>
   <style>
+    :root {
+      --paper: #fff; --ink: #15243b; --muted: #485e75; --line: #c9d4df; --wash: #f3f6fa;
+      --accent: #184dcc; --tint: #e8f0ff; --arrow: #60768e;
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111925; --ink: #eef4ff; --muted: #b3c3d7; --line: #40536b; --wash: #1a2637;
+        --accent: #9cbfff; --tint: #21385b; --arrow: #96abc2;
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
-    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
-    small, footer { color: #486176; font-size: .88rem; }
-    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
-    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
-    p { max-width: 46em; margin: 0; }
-    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
-    figcaption { margin-top: 1.25rem; color: #334e68; }
-    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
-    strong { color: #124f79; }
-    ol { list-style: none; margin: 0; padding: 0; }
-    li { display: grid; grid-template-columns: 4em 1fr; gap: 1rem; }
-    time { font-variant-numeric: tabular-nums; font-weight: bold; color: #124f79; }
-    li p { position: relative; padding: 0 0 1.2rem 1.5rem; border-left: 2px solid #b5c6d7; }
-    li p::before { content: ''; position: absolute; top: .5em; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: #124f79; }
-    li:first-child p::before { background: #aa4218; }
-    li:last-child p { border-color: transparent; padding-bottom: 0; }
-    li:last-child p::before { background: #096449; }
-    b { display: block; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 63rem); margin: auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    header small { display: flex; align-items: center; gap: .65rem; font-weight: 650; color: var(--muted); }
+    header small::before { content: ""; width: 1.8rem; border-top: 4px solid var(--accent); }
+    h1 { margin: .45em 0 .35em; font-size: clamp(1.6rem, 3.7vw, 2.5rem); line-height: 1.4; text-wrap: balance; }
+    h1 span { display: inline-block; }
+    h2 { margin: 0 0 .35em; font-size: 1.16rem; }
+    p { margin: 0; max-width: 50em; }
+    h1 + p { color: var(--muted); font-size: 1.06rem; }
+    figure { margin: 1.8rem 0; }
+    figcaption, footer { font-size: .9rem; color: var(--muted); }
+    figcaption { margin-top: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
     @media print {
-      body { background: white; font-size: 11pt; }
       main { width: 100%; padding: 0; }
-      figure { break-inside: avoid; }
+      h1 { font-size: 1.7rem; }
+      figure, section { break-inside: avoid; }
+    }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+    section { border-top: 2px solid var(--line); padding-top: 1rem; }
+    :root { --ok: #145d4a; --done: #ddf2e9; --error: #922d3e; --fail: #fde4e4; }
+    @media screen and (prefers-color-scheme: dark) {
+      :root { --ok: #a9ebd2; --done: #203d34; --error: #ffc4ca; --fail: #49262e; }
+    }
+    .duration { display: grid; gap: .2rem; }
+    .duration > b { display: grid; align-content: space-between; padding: .7rem; background: var(--fail); color: var(--error); border-top: 3px solid; }
+    .duration > b + b { color: var(--accent); background: var(--tint); }
+    .duration span { display: block; font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+    ol { list-style: none; padding: 0; margin: 1.5rem 0; }
+    li { display: grid; grid-template-columns: 5rem 1fr; }
+    time { font: 650 1.1rem/1.6 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    li p { position: relative; border-left: 2px solid var(--line); padding: 0 0 1.15rem 1.35rem; color: var(--muted); }
+    li p::before { content: ""; position: absolute; top: .46rem; left: -7px; width: 12px; height: 12px; background: var(--arrow); border-radius: 50%; outline: 3px solid var(--paper); }
+    li:first-child p::before { background: var(--error); border-radius: 2px; }
+    li:last-child p::before { background: var(--ok); }
+    li:last-child p { padding-bottom: 0; border-color: transparent; }
+    li b { display: inline-block; width: 12rem; color: var(--ink); }
+    li:first-child b { color: var(--error); }
+    li:last-child b { color: var(--ok); }
+    @media (max-width: 860px) {
+      li b { display: block; width: auto; }
+      li { grid-template-columns: 4.25rem 1fr; }
+      .duration b { padding: .6rem; font-size: .9rem; }
     }
   </style>
 </head>
 <body>
   <main>
-    <small>障害解説　／　架空の事例</small>
-    <h1>判定の遅延は解消。処理が止まった原因は調査中</h1>
-    <p>9時から9時25分までに申請した12件の判定が遅れました。申請の受付は継続し、9時40分に全12件の結果が照会できることを確認しました。</p>
+    <header>
+      <small>障害解説　／　架空の事例</small>
+      <h1><span>判定の遅延は解消。</span><span>処理が止まった原因は調査中</span></h1>
+      <p>9時から9時25分までに申請した12件の判定が遅れました。申請の受付は継続し、9時40分に全12件の結果が照会できることを確認しました。</p>
+    </header>
     <figure>
+      <div class="duration" style="grid-template-columns: 25fr 15fr">
+        <b>判定の停止<span>25 分</span></b>
+        <b>再開から全件確認まで<span>15 分</span></b>
+      </div>
       <ol>
         <li><time>09:00</time><p><b>判定が停止</b>処理ログに残る最後の判定を確認。受付だけが続く。</p></li>
         <li><time>09:10</time><p><b>遅延を検知</b>未判定の申請が残り続け、監視から運用担当に通知が届く。</p></li>
         <li><time>09:25</time><p><b>判定を再開</b>ワーカーを再起動。台帳には未判定の申請が12件残る。</p></li>
         <li><time>09:40</time><p><b>影響の解消を確認</b>台帳の12件すべてに判定結果があり、照会画面にも反映済み。</p></li>
       </ol>
-      <figcaption>時刻はすべて同日の日本時間。処理再開から、遅れていた全件の結果を確認するまでに15分かかりました。</figcaption>
+      <figcaption>時刻はすべて同日の日本時間です。</figcaption>
     </figure>
-    <h2>原因の調査</h2>
-    <p>再起動後に判定が進んだことは処理ログで確認済みです。停止直前の記録が不足しており、原因は特定できていません。</p>
-    <h2>追加調査と再発防止</h2>
-    <p>次回の停止時にワーカーの状態を記録する案を検討中です。停止自体を防ぐ対策は、原因を特定した後に決めます。</p>
+    <div class="notes">
+      <section>
+        <h2>原因の調査</h2>
+        <p>再起動後に判定が進んだことは処理ログで確認済みです。停止直前の記録が不足しており、原因は特定できていません。</p>
+      </section>
+      <section>
+        <h2>追加調査と再発防止</h2>
+        <p>次回の停止時にワーカーの状態を記録する案を検討中です。停止自体を防ぐ対策は、原因を特定した後に決めます。</p>
+      </section>
+    </div>
     <footer>この例の時刻と件数は架空の処理ログ・申請台帳・照会記録に基づきます。</footer>
   </main>
 </body>
