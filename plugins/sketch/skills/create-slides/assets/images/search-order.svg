@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" font-family="Noto Sans CJK JP, Yu Gothic, sans-serif" font-size="25" fill="#172b3a">
+  <title>二つの検索の開始順と応答順</title>
+  <desc>先に送った「京都」の結果が、後に送った「京都駅」の結果よりも遅れて届く例。</desc>
+  <g stroke="#c4cedb" stroke-width="2" stroke-dasharray="5 6">
+    <path d="M242 52V246M453 52V246M711 52V246M964 52V246"/>
+  </g>
+  <path d="M210 246H1050l-12 -7m12 7l-12 7" stroke="#526475" fill="none" stroke-width="3"/>
+  <text x="964" y="286">時間</text>
+  <text x="18" y="99">「京都」</text><text x="18" y="213">「京都駅」</text>
+  <g fill="#526475">
+    <path d="M242 90H964" stroke="#526475" stroke-width="7"/>
+    <circle cx="242" cy="90" r="11"/><circle cx="964" cy="90" r="11"/>
+    <text x="195" y="40">① 送信</text><text x="868" y="40">④ 古い結果が届く</text>
+  </g>
+  <g fill="#1d4ed8" font-weight="700">
+    <path d="M453 204H711" stroke="#1d4ed8" stroke-width="7"/>
+    <circle cx="453" cy="204" r="11"/><circle cx="711" cy="204" r="11"/>
+    <text x="404" y="160">② 送信</text><text x="602" y="160">③ 新しい結果が届く</text>
+  </g>
+</svg>

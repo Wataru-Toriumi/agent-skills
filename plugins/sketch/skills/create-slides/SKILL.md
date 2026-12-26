@@ -1,6 +1,6 @@
 ---
 name: create-slides
-description: Marp または Google スライド（Google Slides）で発表資料を作成・編集する。提案や技術説明の構成案、Markdown からの HTML・PDF 出力、共同編集用の資料、ローカル動画を埋め込む PowerPoint（PPTX）に使う。
+description: Marp または Google スライド（Google Slides）で発表資料を作成・編集する。提案・技術説明・活動報告の構成案、数値のグラフ化、Markdown からの HTML・PDF 出力、共同編集用の資料、ローカル動画を埋め込む PowerPoint（PPTX）に使う。
 ---
 
 # 発表資料を作る
@@ -35,6 +35,7 @@ Google スライドに手元の録画を載せる場合は、[Drive から動画
 ## 3. 主役を決めて配置する
 
 - 指定のテンプレートやブランドを優先する。既存資料では寸法・参照先・変更対象を確かめる。新規で指定がなければ 16:9 を起点にする。
+- 数値を扱う場合は[数値を図表で伝える](references/data-visualization.md)に沿って、比較条件と集計方法を確認する。差・推移・内訳など、読み手の問いに合う図表を選ぶ。
 - ページごとに最初に見せたい言葉・数値・図を選ぶ。[レイアウトの選び方](references/layouts.md)と[文字・余白・配色](references/design.md)に沿って、根拠や条件を近くに置く。選んだ形式の手順で制作する。
 - Mermaid 図が必要なら [draw-mermaid](../draw-mermaid/SKILL.md) で描画し、掲載先でもラベルが読める大きさにする。
 - タスクの移動・分岐・合流を順に見せる場合は、発表者が止めたい工程ごとにスライドを作る。動きはページ内で再生し、再生途中でも通常の送りキー1回で次の工程へ進める。[工程を動きで見せる手順](references/flow-animation.md)

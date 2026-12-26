@@ -9,3 +9,5 @@ respect-gitignore = true
 "plugins/*/skills/*/assets/*-template.md" = ["MD033"]
 # Marp は title メタデータと表紙見出し、独立した強調文を併用する。
 "plugins/sketch/skills/create-slides/assets/deck-template.md" = ["MD025", "MD036"]
+"plugins/sketch/skills/create-slides/assets/technical-template.md" = ["MD025"]
+"plugins/sketch/skills/create-slides/assets/report-template.md" = ["MD025"]
