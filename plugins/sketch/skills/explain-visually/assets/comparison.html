@@ -5,41 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>窓口での待ち時間を抑えるなら受付後に判定</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
-    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
-    small, footer { color: #486176; font-size: .88rem; }
-    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
-    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
-    p { max-width: 46em; margin: 0; }
-    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
-    figcaption { margin-top: 1.25rem; color: #334e68; }
-    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
-    strong { color: #124f79; }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    th, td { padding: .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ced8e3; overflow-wrap: anywhere; }
-    thead { background: #f1f5f9; }
-    tr > :first-child { width: 21%; }
-    tr > :last-child { background: #e3eff9; }
-    @media (max-width: 600px) {
-      figure { padding: .6rem; }
-      th, td { padding: .65rem .3rem; font-size: .9rem; }
+    :root {
+      --paper: #fff; --ink: #15243b; --muted: #485e75; --line: #c9d4df; --wash: #f3f6fa;
+      --accent: #184dcc; --tint: #e8f0ff; --arrow: #60768e;
     }
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111925; --ink: #eef4ff; --muted: #b3c3d7; --line: #40536b; --wash: #1a2637;
+        --accent: #9cbfff; --tint: #21385b; --arrow: #96abc2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 63rem); margin: auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    header small { display: flex; align-items: center; gap: .65rem; font-weight: 650; color: var(--muted); }
+    header small::before { content: ""; width: 1.8rem; border-top: 4px solid var(--accent); }
+    h1 { margin: .45em 0 .35em; font-size: clamp(1.6rem, 3.7vw, 2.5rem); line-height: 1.4; text-wrap: balance; }
+    h1 span { display: inline-block; }
+    h2 { margin: 0 0 .35em; font-size: 1.16rem; }
+    p { margin: 0; max-width: 50em; }
+    h1 + p { color: var(--muted); font-size: 1.06rem; }
+    figure { margin: 1.8rem 0; }
+    figcaption, footer { font-size: .9rem; color: var(--muted); }
+    figcaption { margin-top: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
     @media print {
-      body { background: white; font-size: 11pt; }
       main { width: 100%; padding: 0; }
-      figure { break-inside: avoid; }
+      h1 { font-size: 1.7rem; }
+      figure, section { break-inside: avoid; }
+    }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+    section { border-top: 2px solid var(--line); padding-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { text-wrap: balance; }
+    th, td { padding: 1.1rem 1.2rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    thead { background: var(--wash); }
+    thead th { vertical-align: bottom; font-size: 1.1rem; border-top: 3px solid var(--line); }
+    thead small { display: block; color: var(--accent); }
+    tr > :first-child { width: 21%; }
+    tr > :last-child { background: var(--tint); }
+    thead th:last-child { border-top-color: var(--accent); }
+    tbody tr:first-child td { font-weight: 700; }
+    tbody tr:first-child td:last-child { color: var(--accent); }
+    @media (max-width: 650px) {
+      th, td { padding: .75rem .35rem; }
+      thead th { font-size: 1rem; }
+      tr > :first-child { width: 23%; }
     }
   </style>
 </head>
 <body>
   <main>
-    <small>技術選定　／　架空の事例</small>
-    <h1>窓口での待ち時間を抑えるなら受付後に判定</h1>
-    <p>この設計案では、窓口での待ち時間を抑えることを優先します。申請者が後で結果を確認できることが採用の条件です。</p>
+    <header>
+      <small>技術選定　／　架空の事例</small>
+      <h1><span>窓口での待ち時間を</span><span>抑えるなら受付後に判定</span></h1>
+      <p>この設計案では、窓口での待ち時間を抑えることを優先します。申請者が後で結果を確認できることが採用の条件です。</p>
+    </header>
     <figure>
       <table aria-label="窓口での待ち時間と運用負担の比較">
-        <thead><tr><th scope="col">判断軸</th><th scope="col">その場で判定</th><th scope="col">受付後に判定</th></tr></thead>
+        <thead><tr><th scope="col">判断軸</th><th scope="col">その場で判定</th><th scope="col"><small>今回の推奨案</small>受付後に判定</th></tr></thead>
         <tbody>
           <tr><th scope="row">窓口で待つ範囲</th><td>保存と判定の完了まで</td><td>保存と受付番号の発行まで</td></tr>
           <tr><th scope="row">結果の確認</th><td>申請時に回答を受け取る</td><td>後で受付番号から照会する</td></tr>
@@ -48,10 +72,16 @@
       </table>
       <figcaption>両案とも同じ保存処理と判定規則を使います。実際の待ち時間と運用費は未測定です。</figcaption>
     </figure>
-    <h2>判断が変わる条件</h2>
-    <p>窓口で結果まで伝える必要があれば、その場で判定する案を優先します。混雑時にも許容時間内に判定できるか、採用前に確かめます。</p>
-    <h2>決定前に確認すること</h2>
-    <p>後日の照会を利用者が受け入れられるか、運用担当が判定の遅れを検知して対応できるかは未確認です。</p>
+    <div class="notes">
+      <section>
+        <h2>判断が変わる条件</h2>
+        <p>窓口で結果まで伝える必要があれば、その場で判定する案を優先します。混雑時にも許容時間内に判定できるか、採用前に確かめます。</p>
+      </section>
+      <section>
+        <h2>決定前に確認すること</h2>
+        <p>後日の照会を利用者が受け入れられるか、運用担当が判定の遅れを検知して対応できるかは未確認です。</p>
+      </section>
+    </div>
     <footer>説明用に作成した架空の申請サービスの例です。</footer>
   </main>
 </body>

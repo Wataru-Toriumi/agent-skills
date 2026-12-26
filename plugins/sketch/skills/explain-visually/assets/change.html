@@ -5,56 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>受付番号を使って判定結果を確認できるようにする</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f8fb; color: #15273a; font: 16px/1.75 system-ui, sans-serif; }
-    main { width: min(100% - 36px, 940px); margin: auto; padding: 5vh 0; }
-    small, footer { color: #486176; font-size: .88rem; }
-    h1 { margin: .3em 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.4; }
-    h2 { margin: 1.5em 0 .35em; font-size: 1.2rem; }
-    p { max-width: 46em; margin: 0; }
-    figure { margin: 2rem 0; padding: clamp(16px, 3vw, 32px); border: 1px solid #cbd5e1; background: white; }
-    figcaption { margin-top: 1.25rem; color: #334e68; }
-    footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
-    strong { color: #124f79; }
-    .row { display: grid; grid-template-columns: 5em 1fr 1.3fr 1fr; align-items: center; gap: 1.8rem; }
-    .row + .row { margin-top: 1.5rem; }
-    .row span { position: relative; padding: 1rem .5rem; text-align: center; border: 1px solid #bbc8d6; border-radius: 6px; }
-    .row span + span::before { content: '→'; position: absolute; right: 100%; top: calc(50% - .9em); width: 1.8rem; color: #52677c; }
-    .row .added { background: #e3eff9; border-color: #45769f; color: #0c426a; font-weight: bold; }
-    @media (max-width: 760px) {
-      .paths { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-      .row { grid-template-columns: 1fr; grid-template-rows: auto repeat(3,1fr); text-align: center; }
-      .row + .row { margin: 0; }
-      .row span { display: grid; align-items: center; height: 100%; }
-      .row span + span::before { content: '↓'; inset: auto auto 100% calc(50% - .9em); }
+    :root {
+      --paper: #fff; --ink: #15243b; --muted: #485e75; --line: #c9d4df; --wash: #f3f6fa;
+      --accent: #184dcc; --tint: #e8f0ff; --arrow: #60768e;
     }
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111925; --ink: #eef4ff; --muted: #b3c3d7; --line: #40536b; --wash: #1a2637;
+        --accent: #9cbfff; --tint: #21385b; --arrow: #96abc2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 63rem); margin: auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    header small { display: flex; align-items: center; gap: .65rem; font-weight: 650; color: var(--muted); }
+    header small::before { content: ""; width: 1.8rem; border-top: 4px solid var(--accent); }
+    h1 { margin: .45em 0 .35em; font-size: clamp(1.6rem, 3.7vw, 2.5rem); line-height: 1.4; text-wrap: balance; }
+    h1 span { display: inline-block; }
+    h2 { margin: 0 0 .35em; font-size: 1.16rem; }
+    p { margin: 0; max-width: 50em; }
+    h1 + p { color: var(--muted); font-size: 1.06rem; }
+    figure { margin: 1.8rem 0; }
+    figcaption, footer { font-size: .9rem; color: var(--muted); }
+    figcaption { margin-top: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    svg[aria-hidden] { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     @media print {
-      body { background: white; font-size: 11pt; }
       main { width: 100%; padding: 0; }
-      figure { break-inside: avoid; }
+      h1 { font-size: 1.7rem; }
+      figure, section { break-inside: avoid; }
+    }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+    section { border-top: 2px solid var(--line); padding-top: 1rem; }
+    .paths { display: grid; grid-template-columns: minmax(0, 1fr) auto repeat(2, minmax(0, 1.3fr)); gap: 1.25rem; align-items: center; }
+    .start { grid-area: 1 / 1 / 3; text-align: center; }
+    svg { color: var(--muted); }
+    .start svg { display: block; margin: 0 auto .75rem; }
+    .route { display: grid; grid-template-columns: subgrid; grid-column: 2 / -1; align-items: center; }
+    .route b { text-align: center; }
+    .route p { padding: 1rem; text-wrap: balance; text-align: center; background: var(--wash); border: 1px solid var(--line); border-radius: .5rem; align-self: stretch; display: grid; place-content: center; justify-items: center; gap: .6rem; }
+    .route p + p { position: relative; }
+    .route p + p::before { content: "→"; position: absolute; top: calc(50% - .9em); right: 100%; width: 1.25rem; }
+    .proposal, .proposal svg { color: var(--accent); }
+    .proposal p { background: var(--tint); border-color: currentColor; font-weight: bold; }
+    @media (max-width: 760px) {
+      .paths { grid-template-columns: repeat(2, 1fr); gap: 1rem .65rem; }
+      .start { grid-area: 1 / 1 / 2 / -1; padding: .75rem; background: var(--wash); }
+      .start svg { display: inline; vertical-align: middle; width: 1.6rem; height: 1.6rem; margin: 0 .5rem 0 0; }
+      .route { grid-area: 2 / auto / span 3; grid-template-columns: 1fr; grid-template-rows: subgrid; }
+      .route p { padding: .75rem .4rem; }
+      .route p + p::before { content: "↓"; top: auto; bottom: 100%; right: calc(50% - .625rem); height: 1rem; line-height: 1rem; }
     }
   </style>
 </head>
 <body>
   <main>
-    <small>変更前後　／　架空の事例</small>
-    <h1>受付番号を使って判定結果を確認できるようにする</h1>
-    <p>変更案では、通知が届かないときも申請者が自分で結果を確認できます。担当者に問い合わせて回答を待つ手間を減らす狙いです。</p>
+    <header>
+      <small>変更前後　／　架空の事例</small>
+      <h1><span>受付番号を使って</span><span>判定結果を確認できるようにする</span></h1>
+      <p>変更案では、通知が届かないときも申請者が自分で結果を確認できます。担当者に問い合わせて回答を待つ手間を減らす狙いです。</p>
+    </header>
     <figure>
       <div class="paths">
-        <div class="row">
-          <b>現行</b><span>通知が届かない</span><span>担当者に問い合わせる</span><span>回答で結果を知る</span>
+        <div class="start"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 5l9 7 9-7 M2 2l20 20"/></svg>通知が届かない</div>
+        <div class="route">
+          <b>現行</b>
+          <p><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2a8 5 0 0 1 16 0v2"/></svg>担当者に聞く</p>
+          <p><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10 M7 12h5"/></svg>回答で結果を知る</p>
         </div>
-        <div class="row">
-          <b>変更案</b><span>通知が届かない</span><span class="added">受付番号で照会する</span><span class="added">画面で結果を知る</span>
+        <div class="route proposal">
+          <b>変更案</b>
+          <p><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg>受付番号で照会する</p>
+          <p><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M2 4h20v13H2z M12 17v4 M8 21h8 M9 10l2 2 4-4"/></svg>画面で結果を知る</p>
         </div>
       </div>
-      <figcaption>判定が終わった後の確認方法を比較しています。判定の条件と通知の送信方法は変わりません。</figcaption>
+      <figcaption>判定の条件と通知の送信方法はそのままです。通知が届かないときの確認方法が変わります。</figcaption>
     </figure>
-    <h2>申請者への影響</h2>
-    <p>受付番号を手元に残しておく必要があります。番号を紛失した場合の確認方法は未決です。</p>
-    <h2>効果の確かめ方</h2>
-    <p>導入前後で、申請件数に対する結果確認の問い合わせ件数の割合を比べます。削減効果はまだ測定していません。</p>
+    <div class="notes">
+      <section>
+        <h2>申請者への影響</h2>
+        <p>受付番号を手元に残しておく必要があります。番号を紛失した場合の確認方法は未決です。</p>
+      </section>
+      <section>
+        <h2>効果の確かめ方</h2>
+        <p>導入前後で、申請件数に対する結果確認の問い合わせ件数の割合を比べます。削減効果はまだ測定していません。</p>
+      </section>
+    </div>
     <footer>説明用に作成した架空の申請サービスの例です。</footer>
   </main>
 </body>
