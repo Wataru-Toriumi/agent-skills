@@ -171,10 +171,12 @@ Markdown の Mermaid ブロックや `.mmd` ソースを出力し、必要に応
 ## Marp のスライド
 
 - 「create-slides で、この提案を10分の発表にして。Markdown と PDF が欲しい」
+- 「開発チーム向けに5分で説明したい。変更前後を左右で比べ、最後に決めたいことを示して」
 - 「この Marp を、内容を保って読みやすくして。全ページの描画も確認して」
 
 日本語向けの [テーマ](skills/create-slides/assets/theme.css) と [ひな形](skills/create-slides/assets/deck-template.md) を同梱する。
-構成と見た目を整え、編集用ソースと、発表用のフェード付き HTML・配布用の静止 PDF を出力する。形式の指定があればそちらを優先する。
+聞き手と持ち時間に合わせて話の順序を決め、[比較・図解・意思決定などの配置](skills/create-slides/references/layouts.md)を選ぶ。
+編集用ソースと、発表用のフェード付き HTML・配布用の静止 PDF を出力する。形式の指定があればそちらを優先する。
 HTML は図やアイコンを埋め込んだ1ファイルとして共有できる。ダウンロードして対応ブラウザーで開くと、オフラインでもページ操作やアニメーションが動く。
 書き出しには利用環境の Marp を使い、PDF・画像などには対応ブラウザーも必要。
 標準の PPTX は画像ベースになる。環境と出力形式の詳細は [描画と出力](skills/create-slides/references/rendering.md) を参照する。
