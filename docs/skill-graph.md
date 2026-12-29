@@ -33,7 +33,7 @@
 | sketch | `create-demo` | `create-slides` | デモを発表資料にまとめる |
 | sketch | `explain-visually` | `polish-writing` | 描画前に説明を整える |
 | sketch | `explain-visually`、`create-slides` | `draw-mermaid` | Mermaid 図を描き、元の HTML やスライドに戻す |
-| [learn](../plugins/learn/skills/improve-skill/references/handoffs.md) | 利用記録や差し戻しの記録 | `improve-skill` | 現行版と改善案を比べ、次の利用で効果を確かめる |
+| [learn](../plugins/learn/skills/improve-skill/references/handoffs.md) | 利用記録や引き継ぎ履歴 | `improve-skill` | 工程全体への影響から改善対象を選ぶ。現行版と改善案を比べ、次の利用で効果を確かめる |
 
 ## プラグインをまたぐときの引き継ぎ先
 
