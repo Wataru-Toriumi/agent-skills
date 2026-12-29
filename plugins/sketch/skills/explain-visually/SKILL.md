@@ -10,6 +10,8 @@ description: 読者に合わせて仕組み・設計案・変更差分・障害�
 
 ## 問いと根拠を定める
 
+工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+
 他のプラグインから利用される場合は、[受け取りと返却の手順](../polish-writing/references/plugin-collaboration.md)に従う。
 
 - 読み手が理解・判断したいことと、元資料・コード・比較範囲を揃える。入力から分かることは聞き直さない。
