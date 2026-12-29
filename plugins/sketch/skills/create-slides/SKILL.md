@@ -5,7 +5,7 @@ description: Marp または Google スライド（Google Slides）で発表資�
 
 # 発表資料を作る
 
-工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 1. 目的と形式を決める
 

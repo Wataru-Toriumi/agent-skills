@@ -8,7 +8,7 @@ description: 利用者や外部システムから見た振る舞いを EARS で�
 設計・実装・テスト・試作で同じ条件を参照できるよう、誰がどの状態で何をすると、どんな結果になるかを書く。
 解決する課題と範囲は [write-prd](../write-prd/SKILL.md)、実現方法は [write-design-doc](../write-design-doc/SKILL.md) で扱う。
 
-工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 依頼に応じて根拠を確かめる
 

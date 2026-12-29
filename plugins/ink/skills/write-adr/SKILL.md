@@ -7,7 +7,7 @@ description: ADR（Architecture Decision Record）を作成・更新し、設計
 
 一つの重要な設計判断について、その時点の状況と選択理由を後から追えるように記録する。
 
-工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 文脈と保存先
 

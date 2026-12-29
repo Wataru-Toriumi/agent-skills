@@ -8,7 +8,7 @@ description: clarify-requirementsで整理した要求や会話メモ、PRDの�
 要求の根拠と確認可能な結果を照合し、次の判断に必要な指摘を返す。
 PRD が完成する前でも、整理中の要求一覧や会話をレビューできる。
 
-工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 対象と根拠を揃える
 

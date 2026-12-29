@@ -8,7 +8,7 @@ description: 障害の対応記録と観測データから、影響・経緯・�
 当時の情報と制約から経緯を説明し、再発や影響を減らす行動につなげる。
 [Blameless postmortem](https://sre.google/sre-book/postmortem-culture/) の考え方を使い、個人の注意不足で分析を終えない。
 
-工程をまたぐときは、[引き継ぎの判断表](../improve-operations/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../improve-operations/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 事実と要因を整理する
 

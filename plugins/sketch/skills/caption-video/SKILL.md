@@ -9,7 +9,7 @@ description: ローカル動画に字幕を作成・修正し、字幕を焼き�
 
 焼き込みや自動文字起こしの環境を用意するときは、[字幕ツールの導入手順](references/setup.md)を参照する。
 
-工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 素材から字幕を起こす
 

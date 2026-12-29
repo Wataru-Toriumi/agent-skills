@@ -5,7 +5,7 @@ description: ログ量の内訳を調べ、どのイベントをどこで減ら�
 
 # ログ量を最適化する
 
-工程をまたぐときは、[引き継ぎの判断表](../improve-operations/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../improve-operations/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 削減対象を特定する
 

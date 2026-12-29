@@ -5,7 +5,7 @@ description: 実装した変更を、利用者やレビュアーが試せる短�
 
 # 変更を操作デモにする
 
-工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+工程をまたぐときは、[引き継ぎの判断表](../polish-writing/references/handoffs.md)で開始・終了条件、差し戻し先、並列作業の合流条件を確認する。
 
 ## 見せる場面を選ぶ
 
