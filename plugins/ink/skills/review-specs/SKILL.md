@@ -8,6 +8,8 @@ description: 機能仕様書や変更差分をレビューする。実装者と�
 利用者や外部システムの立場で操作をたどり、結果の合否を仕様から判断できるか確かめる。
 課題や要求の妥当性は [review-requirements](../review-requirements/SKILL.md)、実現方法の妥当性は [review-design](../review-design/SKILL.md) で扱う。
 
+工程をまたぐときは、[引き継ぎの判断表](../write-prd/references/handoffs.md)で開始・終了条件と差し戻し先を確認する。
+
 ## 仕様と根拠を照合する
 
 対象の版と範囲を確認する。仕様書しかない場合も、記述同士の整合性を調べる。照合できなかった資料や条件は未確認とする。

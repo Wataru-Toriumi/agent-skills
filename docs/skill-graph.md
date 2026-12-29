@@ -1,0 +1,65 @@
+# スキル間の依存関係
+
+手元の情報と依頼の範囲に応じて、必要な工程を選ぶ。たとえば受け入れ条件が揃っていれば、PRD を作らず実装から始められる。
+引き継ぎには[共通の5項目](factory-workflow.md#工程間で渡す情報)を使う。連携先が未導入でも、会話や既存の記録で情報を渡せる。
+引き継ぎによって修正・投稿・承認・本番操作の権限は広がらない。
+
+## プラグイン内で次のスキルを選ぶ
+
+矢印は成果物や判断を渡す向きを示す。各プラグインの判断表で、スキルごとの開始・終了条件と差し戻し先を確認できる。
+
+| 判断表 | 目的 | 主な経路 |
+| --- | --- | --- |
+| [ink](../plugins/ink/skills/write-prd/references/handoffs.md) | 要求を整理する | `clarify-requirements` → PRD は `write-prd`、作業項目は `write-work-item` |
+| ink | 要求をレビューする | 整理途中のメモや PRD → `review-requirements` |
+| ink | 外部から見た挙動を確かめる | `clarify-requirements` → `write-specs` → `review-specs` |
+| ink | 設計を評価し、判断を残す | `write-design-doc` → 評価は `review-design`、個別の判断の記録は `write-adr` |
+| [forge](../plugins/forge/skills/implement-work-item/references/handoffs.md) | コードを変更し、レビューする | 実装は `implement-work-item`、局所的な整理は `tidy-code`、構造の改善は `refactor-code`。各差分 → `review-code` |
+| forge | 変更を提出する | 差分 → `commit-changes` または `create-pr`。PR 作成にはセルフレビューと必要なコミット・push を含む |
+| forge | PR の指摘に対応する | コメント → `address-pr-comments`。修正後はセルフレビューし、PR に反映する場合は `commit-changes` へ |
+| [probe](../plugins/probe/skills/plan-tests/references/handoffs.md) | テストを設計・レビューする | `plan-tests` → `design-tests`。方針やケースのレビューは `review-test-cases` へ |
+| probe | 形式検証の反例を回帰テストにする | `verify-formally` → 再現できる反例を `design-tests` へ |
+| [pulse](../plugins/pulse/skills/improve-operations/references/handoffs.md) | 障害を振り返り、改善の優先度を決める | `respond-to-incident` → `write-postmortem` → 複数の課題を比べる場合は `improve-operations` へ |
+| pulse | ログ削減策を具体化する | `improve-operations` → `optimize-log-volume` |
+| pulse | 検知や初動を見直す | 障害記録や改善策 → `plan-monitoring` → 監視案と検証方法を依頼元に返す |
+| [sketch](../plugins/sketch/skills/polish-writing/references/handoffs.md) | 動作を見せる | 仕様案 → `create-prototype`。実装済みの変更 → `create-demo` |
+| sketch | デモを発表資料にする | `create-demo` → 録画の字幕は `caption-video`、発表資料は `create-slides` |
+| sketch | 説明を整える | `explain-visually` → 描画前に `polish-writing`。HTML やスライドの Mermaid 図は `draw-mermaid` で描き、元の資料に戻す |
+| [learn](../plugins/learn/skills/improve-skill/references/handoffs.md) | 判断や手順を改善する | 利用記録や差し戻しの記録 → `improve-skill` → 現行版と改善案を比べ、次の利用で効果を確かめる |
+
+## プラグインをまたぐときの引き継ぎ先
+
+| 送り手 | 条件 | 受け手 | 返す内容 |
+| --- | --- | --- | --- |
+| ink・forge | 検証方法や保証範囲を具体化したい | [probe の各スキル](../plugins/ink/skills/write-design-doc/references/verification-handoff.md) | 元の要求や差分に対応する方針・ケース・評価結果 |
+| probe | 期待動作が未決 | `ink:clarify-requirements` | 元のケースやモデルに反映する期待動作 |
+| probe | 設計に要求を満たせない経路がある | `ink:review-design` | 元のケースやモデルに対する設計上の判断 |
+| probe | 現行コードと要求の不一致を確認し、修正も依頼された | `forge:implement-work-item` | 元の指摘に対する修正版の再検証結果 |
+| ink・pulse | 一件の範囲と受け入れ条件が揃い、実装も依頼された | `forge:implement-work-item` | 元の作業項目や改善策に対応する差分と検証結果 |
+| ink・forge | 変更により既存の監視や初動では対応できなくなる | `pulse:plan-monitoring` | 設計や実装に必要な計測・通知条件・初動の変更点 |
+| pulse | 運用実績から設計の前提や改善範囲を見直したい | 設計は `ink:review-design`、要求は `ink:clarify-requirements`、作業項目は `ink:write-work-item` | 見直しの結果。採否は元の改善策に残す |
+| forge | 適用後の効果を評価したい | `pulse:improve-operations` | 適用前後の比較結果。未適用や観測不足なら評価を保留する |
+| ink | 仕様案を操作して比べたい | `sketch:create-prototype` | 仕様の判断に使う観測結果と仮置きした条件 |
+| ink・forge・probe・pulse | 文章・図・発表資料・HTML を整えたい | [sketch](../plugins/sketch/skills/polish-writing/references/plugin-collaboration.md) | 指定形式の成果物。依頼元で原文と照合する。ink の成果物と PR 本文は毎回推敲する |
+
+## 申請取消の再送で差し戻し先を選ぶ例
+
+[通信断後に取消を再送する3ケース](handoff-evaluation.md)では、合意した通知件数と実機の記録から次の工程を選ぶ。
+この例では、要求と実装の不一致を確認できれば、修正と再検証まで依頼に含まれる。
+
+```mermaid
+flowchart TD
+    check{"probe の判断"}
+    check -->|許容件数が未決| clarify("ink で要求確認")
+    check -->|合意は1件、実測は2件| fix("forge で修正")
+    check -->|実測値が不明| hold("probe で保留")
+    clarify -->|合意した件数| resume("元の例で再判定")
+    fix -->|修正版の検証結果| resume
+    hold -->|同じ申請の記録| resume
+    classDef decision fill:#EEE9FA,stroke:#80709D,color:#44345E
+    classDef handoff fill:#E3EFF9,stroke:#6786A5,color:#294965
+    classDef pending fill:#FEF3C7,stroke:#B45309,color:#78350F
+    class check decision
+    class clarify,fix handoff
+    class hold pending
+```
