@@ -14,7 +14,8 @@ pnpm の更新時は `packageManager` と `pnpm-lock.yaml` を更新する。
 | タスク | 実行内容 |
 | --- | --- |
 | `mise run setup` | `pnpm install --frozen-lockfile` |
-| `mise run check` | コード・文書の検査、`pnpm plugin:check`、`pnpm test` |
+| `mise run check` | コード・文書の検査、`pnpm plugin:check`、`pnpm graph:check`、`pnpm test` |
+| `pnpm graph:check` | スキルの記載漏れ、引き継ぎ先の誤記、経路の循環を検査 |
 | `mise run lint:code` | Biome で TypeScript の lint・整形・import 順序を検査 |
 | `mise run fix:code` | コードの整形・import 整理・安全な lint 修正 |
 | `mise run lint:md` | rumdl で Markdown を検査 |
@@ -69,6 +70,26 @@ arrow 化では初期化前の呼び出しを避け、`asserts` 関数は変数�
 補助コードはプラグイン内の `scripts/`、スキルの資料は `skills/<skill-name>/references/` などに置く。
 プラグイン単位でコピーされるため、外部への相対参照やシンボリックリンクに依存させない。
 全体の配置とマニフェストの仕様は [リポジトリの構成](repository-structure.md) を参照する。
+
+## スキル間の引き継ぎを検査する
+
+`pnpm graph:check` は、各スキルの `SKILL.md`、プラグイン共通の判断表（`references/handoffs.md`）、[スキル間の依存関係](skill-graph.md)の一覧を照合する。
+判断表のあるプラグインでスキルを追加・改名したら、次の3か所を確認する。
+
+| 更新箇所 | 確認すること |
+| --- | --- |
+| `SKILL.md` | 判断表にリンクしているか |
+| 判断表 | スキルごとに1行あり、スキル名から対応する `SKILL.md` にリンクしているか |
+| 依存関係の一覧 | プラグイン名から判断表にリンクし、各スキルが「入力・送り手」か「受け手」に載っているか |
+
+経路を示すスキル名はバッククォートで囲む。資料から始める場合は「入力・送り手」に資料名をそのまま書く。
+
+- **判断表とプラグイン内の一覧**では、`review-specs` のようにスキル名を書く。判断表で別のプラグインを指定するときは `forge:implement-work-item` のようにプラグイン名を付ける。
+- **プラグインをまたぐ引き継ぎと並列作業の合流**では、同じプラグインのスキルにもプラグイン名を付ける。
+
+循環の検査には、一覧の「入力・送り手」から「受け手」への経路と、判断表の「終了条件と引き継ぎ先」に明記した経路を使う。循環が見つかったら、表示された経路に差し戻しが混ざっていないか確認する。
+
+差し戻し、プラグイン単位の依頼、並列作業の合流は、スキル名の参照を検査し、循環の検査から除く。条件に応じて適切な工程を選べるかは[評価シナリオ](handoff-evaluation.md)で確かめる。
 
 ## スライドの検査を試す
 

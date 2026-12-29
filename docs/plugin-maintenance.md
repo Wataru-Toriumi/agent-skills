@@ -80,6 +80,7 @@ CI の 26 系は最新のパッチ版、通常の開発では `mise.toml` の固
 - `mise run lint:md`：rumdl による Markdown の書式チェック
 - `mise run lint:text`：textlint による日本語の冗長表現チェック
 - `pnpm plugin:check`：ひな形と各プラグインのマニフェストの名前・バージョンの整合性
+- `pnpm graph:check` で[スキル間の引き継ぎ](development.md#スキル間の引き継ぎを検査する)に記載漏れや誤記、経路の循環がないかを確認
 - `pnpm test`：バージョン更新、リリースノートの生成、再実行、エラー時の挙動
 - `git diff --exit-code`：検証によって追跡済みファイルが変更されていないこと
 

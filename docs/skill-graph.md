@@ -7,26 +7,33 @@
 
 ## プラグイン内で次のスキルを選ぶ
 
-矢印は成果物や判断を渡す向きを示す。各プラグインの判断表で、スキルごとの開始・終了条件と差し戻し先を確認できる。
+「入力・送り手」で手元の資料や直前に使ったスキルを探し、目的に合う受け手を選ぶ。開始・終了条件と差し戻し先は、各プラグインの判断表で確認できる。
 
-| 判断表 | 目的 | 主な経路 |
-| --- | --- | --- |
-| [ink](../plugins/ink/skills/write-prd/references/handoffs.md) | 要求を整理する | `clarify-requirements` → PRD は `write-prd`、作業項目は `write-work-item` |
-| ink | 要求をレビューする | 整理途中のメモや PRD → `review-requirements` |
-| ink | 外部から見た挙動を確かめる | `clarify-requirements` → `write-specs` → `review-specs` |
-| ink | 設計を評価し、判断を残す | `write-design-doc` → 評価は `review-design`、個別の判断の記録は `write-adr` |
-| [forge](../plugins/forge/skills/implement-work-item/references/handoffs.md) | コードを変更し、レビューする | 実装は `implement-work-item`、局所的な整理は `tidy-code`、構造の改善は `refactor-code`。各差分 → `review-code` |
-| forge | 変更を提出する | 差分 → `commit-changes` または `create-pr`。PR 作成にはセルフレビューと必要なコミット・push を含む |
-| forge | PR の指摘に対応する | コメント → `address-pr-comments`。修正後はセルフレビューし、PR に反映する場合は `commit-changes` へ |
-| [probe](../plugins/probe/skills/plan-tests/references/handoffs.md) | テストを設計・レビューする | `plan-tests` → `design-tests`。方針やケースのレビューは `review-test-cases` へ |
-| probe | 形式検証の反例を回帰テストにする | `verify-formally` → 再現できる反例を `design-tests` へ |
-| [pulse](../plugins/pulse/skills/improve-operations/references/handoffs.md) | 障害を振り返り、改善の優先度を決める | `respond-to-incident` → `write-postmortem` → 複数の課題を比べる場合は `improve-operations` へ |
-| pulse | ログ削減策を具体化する | `improve-operations` → `optimize-log-volume` |
-| pulse | 検知や初動を見直す | 障害記録や改善策 → `plan-monitoring` → 監視案と検証方法を依頼元に返す |
-| [sketch](../plugins/sketch/skills/polish-writing/references/handoffs.md) | 動作を見せる | 仕様案 → `create-prototype`。実装済みの変更 → `create-demo` |
-| sketch | デモを発表資料にする | `create-demo` → 録画の字幕は `caption-video`、発表資料は `create-slides` |
-| sketch | 説明を整える | `explain-visually` → 描画前に `polish-writing`。HTML やスライドの Mermaid 図は `draw-mermaid` で描き、元の資料に戻す |
-| [learn](../plugins/learn/skills/improve-skill/references/handoffs.md) | 判断や手順を改善する | 利用記録や差し戻しの記録 → `improve-skill` → 現行版と改善案を比べ、次の利用で効果を確かめる |
+| 判断表 | 入力・送り手 | 受け手 | 目的 |
+| --- | --- | --- | --- |
+| [ink](../plugins/ink/skills/write-prd/references/handoffs.md) | `clarify-requirements` | `write-prd`、`write-work-item` | 要求を PRD や作業項目にまとめる |
+| ink | 要求のメモ、`write-prd` | `review-requirements` | 要求をレビューする |
+| ink | `clarify-requirements` | `write-specs` | 外部から見た挙動を仕様にまとめる |
+| ink | `write-specs` | `review-specs` | 仕様を具体例で確かめる |
+| ink | `write-design-doc` | `review-design` | 設計を評価する |
+| ink | `write-design-doc` | `write-adr` | 個別の設計判断を記録する |
+| [forge](../plugins/forge/skills/implement-work-item/references/handoffs.md) | 実装は `implement-work-item`、局所的な整理は `tidy-code`、構造の改善は `refactor-code` | `review-code` | 差分をレビューする |
+| forge | 差分 | `commit-changes`、`create-pr` | 変更を提出する。PR 作成にはセルフレビューと必要なコミット・push を含む |
+| forge | `address-pr-comments` | `commit-changes` | PR への反映を依頼されたら、修正差分をセルフレビューしてコミットする |
+| [probe](../plugins/probe/skills/plan-tests/references/handoffs.md) | `plan-tests` | `design-tests` | テスト方針からケースを設計する |
+| probe | `plan-tests`、`design-tests` | `review-test-cases` | 方針やケースをレビューする |
+| probe | `verify-formally` | `design-tests` | 再現できる反例を回帰テストにする |
+| [pulse](../plugins/pulse/skills/improve-operations/references/handoffs.md) | `respond-to-incident` | `write-postmortem` | 障害を振り返る |
+| pulse | `write-postmortem` | `improve-operations` | 複数の課題を比べて優先度を決める |
+| pulse | `improve-operations` | `optimize-log-volume` | ログ削減策を具体化する |
+| pulse | 障害記録や改善策 | `plan-monitoring` | 検知や初動を見直し、監視案と検証方法を依頼元に返す |
+| [sketch](../plugins/sketch/skills/polish-writing/references/handoffs.md) | 仕様案 | `create-prototype` | 想定した挙動を試す |
+| sketch | 実装済みの変更 | `create-demo` | 変更後の動作を見せる |
+| sketch | `create-demo` | `caption-video` | デモの録画に字幕を付ける |
+| sketch | `create-demo` | `create-slides` | デモを発表資料にまとめる |
+| sketch | `explain-visually` | `polish-writing` | 描画前に説明を整える |
+| sketch | `explain-visually`、`create-slides` | `draw-mermaid` | Mermaid 図を描き、元の HTML やスライドに戻す |
+| [learn](../plugins/learn/skills/improve-skill/references/handoffs.md) | 利用記録や差し戻しの記録 | `improve-skill` | 現行版と改善案を比べ、次の利用で効果を確かめる |
 
 ## プラグインをまたぐときの引き継ぎ先
 
