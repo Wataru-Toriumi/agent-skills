@@ -42,6 +42,18 @@
 | ink | 仕様案を操作して比べたい | `sketch:create-prototype` | 仕様の判断に使う観測結果と仮置きした条件 |
 | ink・forge・probe・pulse | 文章・図・発表資料・HTML を整えたい | [sketch](../plugins/sketch/skills/polish-writing/references/plugin-collaboration.md) | 指定形式の成果物。依頼元で原文と照合する。ink の成果物と PR 本文は毎回推敲する |
 
+## 並列に進められる作業と合流先
+
+依頼の範囲で、互いの結果に依存せず、操作が干渉しない作業だけを並列に進める。
+
+| 並列に進める作業 | 合流先 | 合流時に確認すること |
+| --- | --- | --- |
+| `probe:design-tests` のテストケース作成と `pulse:plan-monitoring` の監視設計 | `ink:review-design` | 同じ失敗をテストで再現し、運用で検知できる設計か |
+| 確定した差分の検証と `forge:review-code` によるレビュー | `forge:implement-work-item` | 同じ差分で必須の検証とレビューを終え、受け入れ条件を満たしたか |
+| `sketch:caption-video` の字幕作成と `sketch:draw-mermaid` の作図 | `sketch:create-slides` | 動画と図を組み込み、納品する形式で再生と表示を確認できたか |
+
+必須の結果が揃わない場合や、途中で前提が変わった場合は[並列作業と合流の手順](factory-workflow.md#並列に進める工程と合流条件を決める)を参照する。
+
 ## 申請取消の再送で差し戻し先を選ぶ例
 
 [通信断後に取消を再送する3ケース](handoff-evaluation.md)では、合意した通知件数と実機の記録から次の工程を選ぶ。
